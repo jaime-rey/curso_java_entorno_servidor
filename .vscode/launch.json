@@ -3,6 +3,12 @@
     "configurations": [
         {
             "type": "java",
+            "name": "TestClass",
+            "request": "launch",
+            "mainClass": "ejercicios.ejercicioslambda.TestClass"
+        },
+        {
+            "type": "java",
             "name": "App",
             "request": "launch",
             "mainClass": "dev.jaimerey.App",

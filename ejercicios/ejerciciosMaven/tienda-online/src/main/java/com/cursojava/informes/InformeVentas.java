@@ -34,6 +34,6 @@ public class InformeVentas {
             }
         }
         System.out.printf("Pedido más alto: nº %d  ->  %.2f €%n",
-            mayor.getNumero(), mayor.getTotalConDescuento());
+                mayor.getNumero(), mayor.getTotalConDescuento());
     }
 }
