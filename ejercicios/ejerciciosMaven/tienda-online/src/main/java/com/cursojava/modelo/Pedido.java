@@ -3,11 +3,14 @@ package com.cursojava.modelo;
 import java.util.ArrayList;
 import java.util.List;
 
+import lombok.Getter;
+
 public class Pedido {
 
     private static final double UMBRAL_DESCUENTO = 150.0;
     private static final double PORCENTAJE_DESCUENTO = 0.10;
 
+    @Getter
     private final int numero;
     private final Cliente cliente;
     private final List<LineaPedido> lineas;
@@ -16,10 +19,6 @@ public class Pedido {
         this.numero = numero;
         this.cliente = cliente;
         this.lineas = new ArrayList<>();
-    }
-
-    public int getNumero() {
-        return numero;
     }
 
     public void agregarProducto(Producto producto, int cantidad) {

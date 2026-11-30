@@ -7,6 +7,8 @@ import com.cursojava.modelo.Producto;
 
 public class Almacen {
 
+    private static final String SEPARATOR = "=============================================";
+
     private final List<Producto> productos = new ArrayList<>();
 
     public void agregarProducto(Producto producto) {
@@ -23,19 +25,19 @@ public class Almacen {
     }
 
     public void mostrarInventario() {
-        System.out.println("=============================================");
+        System.out.println(SEPARATOR);
         System.out.println("INVENTARIO DEL ALMACÉN");
-        System.out.println("=============================================");
+        System.out.println(SEPARATOR);
         for (Producto p : productos) {
             System.out.printf("  [%s] %-28s  %7.2f €   stock: %d%n",
-                p.getCodigo(), p.getNombre(), p.getPrecio(), p.getStock());
+                    p.getCodigo(), p.getNombre(), p.getPrecio(), p.getStock());
         }
     }
 
     public void mostrarAgotados() {
-        System.out.println("=============================================");
+        System.out.println(SEPARATOR);
         System.out.println("PRODUCTOS AGOTADOS");
-        System.out.println("=============================================");
+        System.out.println(SEPARATOR);
         int agotados = 0;
         for (Producto p : productos) {
             if (p.getStock() == 0) {
