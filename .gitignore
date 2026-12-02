@@ -38,3 +38,6 @@ yarn-error.log*
 
 # Config local personal de VS Code (settings.json compartido SÍ se sube)
 .vscode/settings.local.json
+
+# Credenciales locales de bases de datos (se sube solo la plantilla .example)
+db.properties

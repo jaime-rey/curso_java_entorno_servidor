@@ -15,6 +15,7 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <!-- Versión de Java con la que se compila (la que tienes instalada) -->
     <maven.compiler.release>25</maven.compiler.release>
+    <lombok.version>1.18.48</lombok.version>
   </properties>
 
   <dependencyManagement>
@@ -39,6 +40,15 @@
       <version>26.10.0</version>
     </dependency>
 
+    <!-- Lombok: genera getters, setters, constructores, toString... con anotaciones.
+         "provided" porque solo se necesita al compilar, no al ejecutar -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
     <!-- JUnit para las pruebas (solo se usa al ejecutar los tests) -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -48,6 +58,22 @@
   </dependencies>
 
   <build>
+    <plugins>
+      <!-- Desde Java 23 los procesadores de anotaciones no se activan solos:
+           hay que decirle al compilador que use Lombok explícitamente -->
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+              <version>${lombok.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+    </plugins>
     <pluginManagement>
       <!-- Versiones fijas de los plugins para no depender de las que trae Maven por defecto -->
       <plugins>
