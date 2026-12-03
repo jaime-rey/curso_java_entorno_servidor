@@ -41,3 +41,6 @@ yarn-error.log*
 
 # Credenciales locales de bases de datos (se sube solo la plantilla .example)
 db.properties
+.env
+.env.*
+!.env.example

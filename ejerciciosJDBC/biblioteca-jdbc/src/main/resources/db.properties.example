@@ -1,5 +1,0 @@
-# Plantilla: copia este fichero como db.properties (en esta misma carpeta)
-# y pon tus credenciales. db.properties no se sube a git.
-db.url=jdbc:mysql://localhost:3306/biblioteca
-db.user=TU_USUARIO
-db.password=TU_PASSWORD

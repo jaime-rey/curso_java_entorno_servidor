@@ -1,0 +1,16 @@
+{
+  "name": "biblioteca-mysql2",
+  "version": "1.0.0",
+  "description": "Consultas de biblioteca MySQL con mysql2",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "listar": "node index.js listar",
+    "buscar": "node index.js buscar",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.14.0"
+  }
+}

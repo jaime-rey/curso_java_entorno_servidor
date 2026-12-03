@@ -1,19 +1,15 @@
 package com.cursojava;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-/**
- * Unit test for simple App.
- */
-public class AppTest {
+class AppTest extends BibliotecaTestSupport {
 
-    /**
-     * Rigorous Test :-)
-     */
     @Test
-    public void shouldAnswerWithTrue() {
-        assertTrue(true);
+    void mainPrintsGreeting() {
+        String output = ejecutarConConsola("", () -> App.main(new String[0]));
+
+        assertEquals("Hello World!" + System.lineSeparator(), output);
     }
 }

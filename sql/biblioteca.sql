@@ -15,7 +15,7 @@ CREATE TABLE libro (
     titulo VARCHAR(100) NOT NULL,
     autor VARCHAR(80) NOT NULL,
     -- TRUE si está en la estantería, FALSE si está prestado
-    disponible BOOLEAN
+    disponible BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 -- TABLA usuario: una fila por cada socio de la biblioteca
@@ -36,10 +36,13 @@ CREATE TABLE prestamo (
     id_usuario INT NOT NULL,
     -- Fecha con el formato 'año-mes-día'
     fecha_prestamo DATE NOT NULL,
+    -- NULL significa que el préstamo sigue activo; al devolverlo se guarda la fecha
+    fecha_devolucion DATE NULL,
     -- Claves foráneas: solo se pueden poner números de libros y de socios que
     -- existan
     FOREIGN KEY (id_libro) REFERENCES libro (id_libro),
-    FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario)
+    FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario),
+    INDEX idx_prestamo_libro_devolucion (id_libro, fecha_devolucion)
 );
 
 -- 6 libros. Los que están prestados (1, 2, 4 y 6) tienen disponible = FALSE

@@ -11,7 +11,8 @@ public class InsertarLibro {
 
     // Los ? son huecos que rellena el PreparedStatement: nunca se concatenan
     // valores dentro de la SQL (evita inyección SQL y problemas con comillas)
-    private static final String SQL_INSERT = "INSERT INTO libro (id_libro, titulo, autor) VALUES (?, ?, ?)";
+    private static final String SQL_INSERT =
+            "INSERT INTO libro (id_libro, titulo, autor, disponible) VALUES (?, ?, ?, ?)";
 
     /**
      * Inserta un libro en la base de datos.
@@ -26,13 +27,14 @@ public class InsertarLibro {
             ps.setInt(1, libro.getIdLibro());
             ps.setString(2, libro.getTitulo());
             ps.setString(3, libro.getAutor());
+            ps.setBoolean(4, libro.isDisponible());
 
             return ps.executeUpdate();
         }
     }
 
     public static void main(String[] args) {
-        Libro nuevo = new Libro(100, "El nombre del viento", "Patrick Rothfuss");
+        Libro nuevo = new Libro(100, "El nombre del viento", "Patrick Rothfuss", true);
 
         try {
             int filas = insertar(nuevo);

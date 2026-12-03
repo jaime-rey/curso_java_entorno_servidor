@@ -11,5 +11,5 @@ public class Libro {
     private int idLibro;
     private String titulo;
     private String autor;
-
+    private boolean disponible;
 }

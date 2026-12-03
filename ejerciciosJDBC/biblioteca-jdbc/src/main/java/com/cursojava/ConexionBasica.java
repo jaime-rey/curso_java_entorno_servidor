@@ -14,9 +14,9 @@ public class ConexionBasica {
     // que no se sube a git (hay una plantilla en db.properties.example)
     private static final Properties DB = cargarPropiedades();
 
-    private static ArrayList<Libro> libros = new ArrayList<>();
+    private static final ArrayList<Libro> libros = new ArrayList<>();
 
-    private static final String SQL_SELECT = "SELECT id_libro, titulo, autor FROM libro";
+    private static final String SQL_SELECT = "SELECT id_libro, titulo, autor, disponible FROM libro";
 
     private static Properties cargarPropiedades() {
         Properties props = new Properties();
@@ -52,10 +52,11 @@ public class ConexionBasica {
                 int idLibro = resultSet.getInt("id_libro");
                 String titulo = resultSet.getString("titulo");
                 String autor = resultSet.getString("autor");
+                boolean disponible = resultSet.getBoolean("disponible");
                 System.out.println("ID: " + idLibro + ", Título: " + titulo + ", Autor: " + autor);
 
                 System.out.println("Creamos un objeto de la clase Libro");
-                Libro libro = new Libro(idLibro, titulo, autor);
+                Libro libro = new Libro(idLibro, titulo, autor, disponible);
                 System.out.println("Objeto Libro creado: " + libro);
                 System.out.println("Accedemos a los atributos usando los getters:");
                 System.out.println("ID: " + libro.getIdLibro() + ", Título: " + libro.getTitulo() + ", Autor: "
