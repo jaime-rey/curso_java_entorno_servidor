@@ -25,6 +25,16 @@ npm run buscar -- "Ana López"
 `npm start` lista todos los libros; `buscar` encuentra títulos cuyo autor
 contenga el texto indicado.
 
+Para la práctica 10 del día 18, crea antes `tienda_estadisticas` con el script
+`sql/dia18.sql` (su primera sentencia borra esa base si ya existe) y ejecuta:
+
+```powershell
+node informe_dia18.js
+```
+
+El informe usa las credenciales de `.env`, pero se conecta a `tienda_estadisticas`
+independientemente del valor de `DB_NAME`.
+
 ## Pruebas
 
 ```powershell

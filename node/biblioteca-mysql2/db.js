@@ -4,7 +4,7 @@ const dotenv = require('dotenv');
 
 dotenv.config({ path: path.join(__dirname, '.env') });
 
-function createPool() {
+function createPool(database = process.env.DB_NAME || 'biblioteca') {
     const user = process.env.DB_USER;
 
     if (!user || user === 'TU_USUARIO') {
@@ -16,7 +16,7 @@ function createPool() {
         port: Number(process.env.DB_PORT || 3306),
         user,
         password: process.env.DB_PASSWORD || '',
-        database: process.env.DB_NAME || 'biblioteca',
+        database,
         waitForConnections: true,
         connectionLimit: 5,
         charset: 'utf8mb4'
