@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "EstadisticasTiendaJDBC",
+            "request": "launch",
+            "mainClass": "com.cursojava.EstadisticasTiendaJDBC",
+            "projectName": "biblioteca-jdbc"
+        },
+        {
+            "type": "java",
             "name": "TestClass",
             "request": "launch",
             "mainClass": "ejercicios.ejercicioslambda.TestClass"

@@ -14,8 +14,7 @@ public class BuscadorProductos {
         System.out.print("Buscar producto: ");
         String texto = scanner.nextLine();
 
-        try (Connection connection = ConexionBasica.getConnection()) {
-            connection.setCatalog("tienda_estadisticas");
+        try (Connection connection = ConexionBasica.getConnection("tienda_estadisticas")) {
             buscar(connection, texto, System.out);
         }
     }

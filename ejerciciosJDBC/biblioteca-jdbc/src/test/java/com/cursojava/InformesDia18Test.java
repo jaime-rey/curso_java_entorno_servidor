@@ -14,6 +14,49 @@ import org.junit.jupiter.api.Test;
 
 class InformesDia18Test {
     @Test
+    void conexionPuedeSeleccionarLaBaseSinDependerDeLaQueApareceEnDbUrl() {
+        assertEquals(
+                "jdbc:mysql://localhost:3307/tienda_estadisticas?useSSL=false",
+                ConexionBasica.urlParaBaseDatos(
+                        "jdbc:mysql://localhost:3307/biblioteca?useSSL=false",
+                        "tienda_estadisticas"));
+    }
+
+    @Test
+    void ejemplosDelPdfMuestranEstadisticasYResumenPorCategoria() throws Exception {
+        try (Connection connection = DriverManager.getConnection("jdbc:h2:mem:ejemplospdf;MODE=MySQL", "sa", "");
+                Statement statement = connection.createStatement();
+                ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+                PrintStream salida = new PrintStream(bytes, true, StandardCharsets.UTF_8)) {
+            statement.execute("CREATE TABLE categoria (id_categoria INT PRIMARY KEY, nombre_categoria VARCHAR(50))");
+            statement.execute("CREATE TABLE producto (id_producto INT PRIMARY KEY, nombre VARCHAR(80), "
+                    + "precio DECIMAL(8,2), stock INT, id_categoria INT)");
+            statement.execute("INSERT INTO categoria VALUES (1, 'Informática'), (2, 'Audio'), "
+                    + "(3, 'Accesorios'), (4, 'Gaming')");
+            statement.execute("INSERT INTO producto VALUES "
+                    + "(1, 'Portátil Pro 16GB', 850.00, 5, 1), (2, 'Monitor IPS 24', 149.99, 12, 1), "
+                    + "(3, 'Tablet 10 pulgadas', 220.00, 8, 1), (4, 'Auriculares Bluetooth', 45.50, 25, 2), "
+                    + "(5, 'Altavoz Portátil', 35.00, 18, 2), (6, 'Teclado USB Básico', 19.95, 40, 3), "
+                    + "(7, 'Ratón Óptico USB', 12.50, 50, 3)");
+
+            EstadisticasTiendaJDBC.mostrarEstadisticas(connection, salida);
+            String estadisticas = bytes.toString(StandardCharsets.UTF_8);
+            assertTrue(estadisticas.contains("Artículos en el catálogo: 7"));
+            assertTrue(estadisticas.contains("Unidades en el almacén: 158"));
+            assertTrue(estadisticas.contains("Precio medio: 190,42 €"));
+            assertTrue(estadisticas.contains("Producto más caro: 850,00 €"));
+
+            bytes.reset();
+            ResumenPorCategoria.mostrarResumen(connection, salida);
+            String resumen = bytes.toString(StandardCharsets.UTF_8);
+            assertTrue(resumen.contains("Informática: 3 productos, media 406,66 €"));
+            assertTrue(resumen.contains("Accesorios: 2 productos, media 16,23 €"));
+            assertTrue(resumen.contains("Audio: 2 productos, media 40,25 €"));
+            assertTrue(resumen.contains("Gaming: sin productos"));
+        }
+    }
+
+    @Test
     void informesMuestranDatosYCategoriaSinProductos() throws Exception {
         try (Connection connection = DriverManager.getConnection("jdbc:h2:mem:informes;MODE=MySQL", "sa", "");
                 Statement statement = connection.createStatement();

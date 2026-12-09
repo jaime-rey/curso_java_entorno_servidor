@@ -9,8 +9,7 @@ import java.util.Locale;
 
 public class TopCaros {
     public static void main(String[] args) throws SQLException {
-        try (Connection connection = ConexionBasica.getConnection()) {
-            connection.setCatalog("tienda_estadisticas");
+        try (Connection connection = ConexionBasica.getConnection("tienda_estadisticas")) {
             mostrarTop(connection, System.out);
         }
     }

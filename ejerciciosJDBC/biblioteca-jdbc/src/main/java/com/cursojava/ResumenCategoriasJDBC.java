@@ -8,8 +8,7 @@ import java.sql.SQLException;
 
 public class ResumenCategoriasJDBC {
     public static void main(String[] args) throws SQLException {
-        try (Connection connection = ConexionBasica.getConnection()) {
-            connection.setCatalog("tienda_estadisticas");
+        try (Connection connection = ConexionBasica.getConnection("tienda_estadisticas")) {
             mostrarResumen(connection, System.out);
         }
     }

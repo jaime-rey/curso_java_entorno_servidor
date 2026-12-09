@@ -17,8 +17,7 @@ public class InformeCategoria {
         }
         int categoria = scanner.nextInt();
 
-        try (Connection connection = ConexionBasica.getConnection()) {
-            connection.setCatalog("tienda_estadisticas");
+        try (Connection connection = ConexionBasica.getConnection("tienda_estadisticas")) {
             mostrarInforme(connection, categoria, System.out);
         }
     }

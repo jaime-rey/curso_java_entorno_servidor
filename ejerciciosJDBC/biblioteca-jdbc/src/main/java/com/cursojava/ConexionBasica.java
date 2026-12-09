@@ -6,6 +6,7 @@ import java.io.UncheckedIOException;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.Properties;
+import java.util.regex.Pattern;
 
 import com.cursojava.model.Libro;
 
@@ -37,6 +38,32 @@ public class ConexionBasica {
                 DB.getProperty("db.url"),
                 DB.getProperty("db.user"),
                 DB.getProperty("db.password"));
+    }
+
+    public static Connection getConnection(String database) throws SQLException {
+        return DriverManager.getConnection(
+                urlParaBaseDatos(DB.getProperty("db.url"), database),
+                DB.getProperty("db.user"),
+                DB.getProperty("db.password"));
+    }
+
+    static String urlParaBaseDatos(String url, String database) {
+        if (database == null || !Pattern.matches("[A-Za-z0-9_$-]+", database)) {
+            throw new IllegalArgumentException("El nombre de la base de datos no es válido.");
+        }
+        String prefix = "jdbc:mysql://";
+        if (url == null || !url.startsWith(prefix)) {
+            throw new IllegalArgumentException("db.url debe ser una URL JDBC de MySQL.");
+        }
+
+        int queryStart = url.indexOf('?');
+        String serverAndPath = queryStart < 0 ? url : url.substring(0, queryStart);
+        String query = queryStart < 0 ? "" : url.substring(queryStart);
+        int pathStart = serverAndPath.indexOf('/', prefix.length());
+        String server = pathStart < 0
+                ? serverAndPath + "/"
+                : serverAndPath.substring(0, pathStart + 1);
+        return server + database + query;
     }
 
     public static void main(String[] args) {
