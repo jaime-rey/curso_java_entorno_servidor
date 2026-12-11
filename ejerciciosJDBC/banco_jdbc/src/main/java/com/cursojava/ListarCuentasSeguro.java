@@ -11,7 +11,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class ListarCuentasSeguro {
-    public static void main(String[] args) {
+    public static void main() {
         // La consulta: todas las cuentas
         String sql = "SELECT id_cuenta, titular, saldo FROM cuenta";
         // TRY-WITH-RESOURCES: lo que se abre dentro de los paréntesis se cierra

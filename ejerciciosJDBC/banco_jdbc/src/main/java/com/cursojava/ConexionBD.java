@@ -12,7 +12,11 @@ import org.yaml.snakeyaml.Yaml;
 // No tiene main: no se ejecuta sola, la usan las demás clases
 public class ConexionBD {
 
-    // private = solo se ven aquí dentro · static = son de la clase · final = no cambian
+    private ConexionBD() {
+    }
+
+    // private = solo se ven aquí dentro · static = son de la clase · final = no
+    // cambian
     private static final String URL;
     private static final String USUARIO;
     private static final String PASSWORD;
@@ -32,7 +36,8 @@ public class ConexionBD {
         }
     }
 
-    // public static: cualquier clase lo usa escribiendo ConexionBD.obtenerConexion()
+    // public static: cualquier clase lo usa escribiendo
+    // ConexionBD.obtenerConexion()
     // throws SQLException: si falla, el error lo recoge el catch de quien lo llame
     public static Connection obtenerConexion() throws SQLException {
         // Abre la conexión y se la devuelve a quien la ha pedido
