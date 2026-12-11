@@ -28,3 +28,5 @@ INSERT INTO cuenta (id_cuenta, titular, saldo) VALUES
 
 -- Comprobamos cómo empiezan las cuentas
 SELECT id_cuenta, titular, saldo FROM cuenta;
+-- cucu bananas
+SELECT * FROM cuenta;

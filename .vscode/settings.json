@@ -61,5 +61,21 @@
         }
     },
     "terminal.integrated.defaultProfile.windows": "PowerShell",
-    "java.configuration.updateBuildConfiguration": "automatic"
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 3307,
+            "driver": "MySQL",
+            "name": "prueba",
+            "database": "banco_jdbc",
+            "username": "root"
+        }
+    ]
 }
