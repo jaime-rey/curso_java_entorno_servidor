@@ -18,7 +18,7 @@ CREATE TABLE cuenta (
     -- Número de la cuenta. PRIMARY KEY = no se puede repetir
     id_cuenta INT PRIMARY KEY,
     -- Nombre del titular (obligatorio)
-    titular VARCHAR2(80) NOT NULL,
+    titular VARCHAR(80) NOT NULL,
     -- Dinero de la cuenta: DECIMAL(10,2) guarda los céntimos exactos
     saldo DECIMAL(10,2) NOT NULL
 );

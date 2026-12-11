@@ -18,6 +18,7 @@ public class ConexionBD {
     // private = solo se ven aquí dentro · static = son de la clase · final = no
     // cambian
     private static final String URL;
+    private static final String URL_BIBLIOTECA;
     private static final String USUARIO;
     private static final String PASSWORD;
 
@@ -29,6 +30,7 @@ public class ConexionBD {
             }
             Map<String, Map<String, String>> datos = new Yaml().load(entrada);
             URL = datos.get("bd").get("url");
+            URL_BIBLIOTECA = datos.get("bd").get("url_biblioteca");
             USUARIO = datos.get("bd").get("usuario");
             PASSWORD = datos.get("bd").get("password");
         } catch (java.io.IOException e) {
@@ -42,5 +44,11 @@ public class ConexionBD {
     public static Connection obtenerConexion() throws SQLException {
         // Abre la conexión y se la devuelve a quien la ha pedido
         return DriverManager.getConnection(URL, USUARIO, PASSWORD);
+    }
+
+    // NUEVO (práctica 6): lo mismo, pero con la base de datos biblioteca
+    public static Connection obtenerConexionBiblioteca() throws SQLException {
+        // Mismo usuario y contraseña: solo cambia la dirección
+        return DriverManager.getConnection(URL_BIBLIOTECA, USUARIO, PASSWORD);
     }
 }
