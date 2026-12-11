@@ -1,3 +1,4 @@
+-- SQLBook: Code
 -- SCRIPT DEL DÍA 22: el banco de prácticas para las transacciones
 -- Puedes ejecutarlo todas las veces que quieras: siempre deja las dos cuentas con 500
 
@@ -15,7 +16,7 @@ CREATE TABLE cuenta (
     -- Número de la cuenta. PRIMARY KEY = no se puede repetir
     id_cuenta INT PRIMARY KEY,
     -- Nombre del titular (obligatorio)
-    titular VARCHAR(80) NOT NULL,
+    titular VARCHAR2(80) NOT NULL,
     -- Dinero de la cuenta: DECIMAL(10,2) guarda los céntimos exactos
     saldo DECIMAL(10,2) NOT NULL
 );
