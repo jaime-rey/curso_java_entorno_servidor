@@ -14,13 +14,13 @@ START TRANSACTION;
 UPDATE cuenta SET saldo = saldo - 100 WHERE id_cuenta = 1;
 
 -- Ana tiene 100 € menos, pero todavía no es definitivo
-SELECT * FROM cuenta;
+SELECT id_cuenta, titular, saldo FROM cuenta;
 
 -- b) Nos arrepentimos: DESHACEMOS todo lo de la transacción
 ROLLBACK;
 
 -- Ana vuelve a tener lo que tenía al principio
-SELECT * FROM cuenta;
+SELECT id_cuenta, titular, saldo FROM cuenta;
 
 -- c) La transferencia completa de 100 € de Ana a Carlos, esta vez confirmada
 START TRANSACTION;
@@ -32,4 +32,4 @@ UPDATE cuenta SET saldo = saldo + 100 WHERE id_cuenta = 2;
 -- COMMIT: ahora sí, los dos cambios quedan guardados de verdad
 COMMIT;
 
-SELECT * FROM cuenta;
+SELECT id_cuenta, titular, saldo FROM cuenta;

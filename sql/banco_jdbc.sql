@@ -27,4 +27,4 @@ INSERT INTO cuenta (id_cuenta, titular, saldo) VALUES
     (2, 'Carlos Ruiz', 500.00);
 
 -- Comprobamos cómo empiezan las cuentas
-SELECT * FROM cuenta;
+SELECT id_cuenta, titular, saldo FROM cuenta;
