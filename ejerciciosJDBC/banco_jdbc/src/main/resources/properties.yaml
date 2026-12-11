@@ -1,0 +1,7 @@
+# Datos para conectar con MySQL. Solo se tocan aquí: ConexionBD los lee de este archivo.
+bd:
+  # Servidor, puerto y base de datos a la que nos conectamos
+  url: jdbc:mysql://localhost:3307/banco_jdbc
+  usuario: root
+  # Cambia 1234 por TU contraseña
+  password: "root"
