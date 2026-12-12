@@ -77,5 +77,9 @@
             "database": "banco_jdbc",
             "username": "root"
         }
-    ]
+    ],
+    "sonarlint.connectedMode.project": {
+        "connectionId": "jaime-rey",
+        "projectKey": "jaime-rey_curso_java_entorno_servidor"
+    }
 }
