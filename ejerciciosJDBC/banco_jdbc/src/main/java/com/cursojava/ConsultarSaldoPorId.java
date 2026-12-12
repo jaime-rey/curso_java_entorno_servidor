@@ -14,7 +14,7 @@ import java.util.Scanner;
 
 public class ConsultarSaldoPorId {
 
-    public static void main(String[] args) {
+    public static void main() {
         String sql = "SELECT titular, saldo FROM cuenta WHERE id_cuenta = ?";
 
         // El Scanner también va en el try: se cierra solo al final

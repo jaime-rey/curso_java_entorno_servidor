@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 public class PrestamoTransaccionBiblioteca {
 
-    public static void main(String[] args) {
+    public static void main() {
         int idPrestamo;
         int idSocio;
         int idLibro;

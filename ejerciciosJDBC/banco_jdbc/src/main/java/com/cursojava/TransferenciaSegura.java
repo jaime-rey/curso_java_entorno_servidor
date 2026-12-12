@@ -10,7 +10,7 @@ import java.sql.SQLException;
 
 public class TransferenciaSegura {
 
-    public static void main(String[] args) {
+    public static void main() {
         // Los datos de la transferencia
         // Cuenta de Ana: de aquí SALE el dinero
         int idOrigen = 2;
@@ -20,11 +20,9 @@ public class TransferenciaSegura {
         double importe = 25.50;
 
         // Paso 1 de la transferencia: quitar el dinero a la cuenta origen
-        String sqlRestar =
-                "UPDATE cuenta SET saldo = saldo - ? WHERE id_cuenta = ?";
+        String sqlRestar = "UPDATE cuenta SET saldo = saldo - ? WHERE id_cuenta = ?";
         // Paso 2 de la transferencia: sumar el dinero a la cuenta destino
-        String sqlSumar =
-                "UPDATE cuenta SET saldo = saldo + ? WHERE id_cuenta = ?";
+        String sqlSumar = "UPDATE cuenta SET saldo = saldo + ? WHERE id_cuenta = ?";
 
         // Los tres recursos en el try, como siempre: Java los cierra solos al
         // final
@@ -52,7 +50,7 @@ public class TransferenciaSegura {
             // 3. DECIDIR: ¿existían las DOS cuentas? Entonces cada UPDATE cambió
             // 1 fila
             if (filasOrigen == 1 && filasDestino == 1) {
-                // Todo bien: GUARDAMOS los dos cambios a la vez
+                // bien: GUARDAMOS los dos cambios a la vez
                 con.commit();
                 System.out.println("[OK] Transferencia hecha y guardada con COMMIT.");
             } else {

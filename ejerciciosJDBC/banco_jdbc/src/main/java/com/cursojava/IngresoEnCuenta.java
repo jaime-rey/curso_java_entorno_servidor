@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 public class IngresoEnCuenta {
 
-    public static void main(String[] args) {
+    public static void main() {
         // Un solo paso: no hace falta transacción
         String sql = "UPDATE cuenta SET saldo = saldo + ? WHERE id_cuenta = ?";
 

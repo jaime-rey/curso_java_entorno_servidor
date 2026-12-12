@@ -14,7 +14,7 @@ import java.util.Scanner;
 
 public class TransferenciaConValidacionSaldo {
 
-    public static void main(String[] args) {
+    public static void main() {
         // La cuenta origen y la destino son fijas: Ana (1) paga a Carlos (2)
         int idOrigen = 1;
         int idDestino = 2;
@@ -51,7 +51,8 @@ public class TransferenciaConValidacionSaldo {
             }
 
             if (saldo < importe) {
-                // Sin saldo no hay transferencia: DESHACEMOS (aquí no se ha cambiado nada todavía)
+                // Sin saldo no hay transferencia: DESHACEMOS (aquí no se ha cambiado nada
+                // todavía)
                 con.rollback();
                 System.out.println("[!] Saldo insuficiente: hay " + String.format("%.2f", saldo)
                         + " € y quieres transferir " + String.format("%.2f", importe) + " €.");

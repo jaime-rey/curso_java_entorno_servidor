@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 public class TransferenciaConScanner {
 
-    public static void main(String[] args) {
+    public static void main() {
         // Los datos de la transferencia los escribe el usuario
         int idOrigen;
         int idDestino;
@@ -29,11 +29,9 @@ public class TransferenciaConScanner {
         }
 
         // Paso 1 de la transferencia: quitar el dinero a la cuenta origen
-        String sqlRestar =
-                "UPDATE cuenta SET saldo = saldo - ? WHERE id_cuenta = ?";
+        String sqlRestar = "UPDATE cuenta SET saldo = saldo - ? WHERE id_cuenta = ?";
         // Paso 2 de la transferencia: sumar el dinero a la cuenta destino
-        String sqlSumar =
-                "UPDATE cuenta SET saldo = saldo + ? WHERE id_cuenta = ?";
+        String sqlSumar = "UPDATE cuenta SET saldo = saldo + ? WHERE id_cuenta = ?";
 
         try (Connection con = ConexionBD.obtenerConexion();
                 PreparedStatement psRestar = con.prepareStatement(sqlRestar);

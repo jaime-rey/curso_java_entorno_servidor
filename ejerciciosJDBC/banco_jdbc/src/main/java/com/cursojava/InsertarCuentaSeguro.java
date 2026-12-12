@@ -12,7 +12,7 @@ import java.sql.SQLException;
 
 public class InsertarCuentaSeguro {
 
-    public static void main(String[] args) {
+    public static void main() {
         // INSERT con tres huecos ?: el número, el titular y el saldo
         String sqlInsertar = "INSERT INTO cuenta (id_cuenta, titular, saldo) VALUES (?, ?, ?)";
         // Después miramos la fila que acabamos de insertar
@@ -39,7 +39,8 @@ public class InsertarCuentaSeguro {
                 }
             }
         } catch (SQLException e) {
-            // Si ya existe la cuenta 3, aquí sale Duplicate entry '3' for key 'cuenta.PRIMARY'
+            // Si ya existe la cuenta 3, aquí sale Duplicate entry '3' for key
+            // 'cuenta.PRIMARY'
             System.out.println("[X] No se pudo insertar: " + e.getMessage());
         }
     }

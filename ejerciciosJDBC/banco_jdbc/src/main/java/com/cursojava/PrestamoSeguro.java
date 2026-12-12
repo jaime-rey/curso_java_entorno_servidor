@@ -10,7 +10,7 @@ import java.sql.SQLException;
 
 public class PrestamoSeguro {
 
-    public static void main(String[] args) {
+    public static void main() {
         // Los datos del préstamo: el préstamo 5 es el libro 3 para el socio 4 (Diego)
         int idPrestamo = 5;
         int idLibro = 3;
@@ -47,7 +47,8 @@ public class PrestamoSeguro {
             con.commit();
             System.out.println("[OK] Préstamo " + idPrestamo + " guardado con COMMIT.");
         } catch (SQLException e) {
-            // 4. SI HAY UN ERROR: no se llegó al commit(), así que el paso 1 tampoco se guarda
+            // 4. SI HAY UN ERROR: no se llegó al commit(), así que el paso 1 tampoco se
+            // guarda
             System.out.println("[X] No se pudo prestar. No se ha guardado nada: " + e.getMessage());
         }
     }
