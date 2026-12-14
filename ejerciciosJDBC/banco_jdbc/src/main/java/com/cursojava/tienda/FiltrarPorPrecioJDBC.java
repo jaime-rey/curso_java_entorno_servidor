@@ -14,12 +14,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 // La lista donde guardamos los productos
 import java.util.ArrayList;
+import java.util.List;
 
 public class FiltrarPorPrecioJDBC {
 
     // Devuelve los productos con precio <= precioMaximo, del más barato al más caro
-    public static ArrayList<Producto> buscarMasBaratosQue(double precioMaximo) {
-        ArrayList<Producto> lista = new ArrayList<>();
+    public static List<Producto> buscarMasBaratosQue(double precioMaximo) {
+        List<Producto> lista = new ArrayList<>();
         String sql = "SELECT id_producto, nombre, precio, stock FROM producto "
                 + "WHERE precio <= ? ORDER BY precio";
 
@@ -40,7 +41,7 @@ public class FiltrarPorPrecioJDBC {
     }
 
     public static void main() {
-        ArrayList<Producto> baratos = buscarMasBaratosQue(50);
+        List<Producto> baratos = buscarMasBaratosQue(50);
 
         System.out.println("=== PRODUCTOS DE 50 € O MENOS ===");
         for (Producto p : baratos) {

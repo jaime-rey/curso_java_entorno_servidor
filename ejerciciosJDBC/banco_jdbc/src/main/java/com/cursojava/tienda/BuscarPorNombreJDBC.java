@@ -15,13 +15,14 @@ import java.sql.SQLException;
 // La lista donde guardamos los productos
 import java.util.ArrayList;
 // Para leer lo que escribe el usuario por teclado
+import java.util.List;
 import java.util.Scanner;
 
 public class BuscarPorNombreJDBC {
 
     // Devuelve los productos cuyo nombre contiene el texto (LIKE con % a cada lado)
-    public static ArrayList<Producto> buscarPorNombre(String texto) {
-        ArrayList<Producto> lista = new ArrayList<>();
+    public static List<Producto> buscarPorNombre(String texto) {
+        List<Producto> lista = new ArrayList<>();
         String sql = "SELECT id_producto, nombre, precio, stock FROM producto WHERE nombre LIKE ?";
 
         try (Connection con = ConexionBD.obtenerConexionTienda();
@@ -46,7 +47,7 @@ public class BuscarPorNombreJDBC {
             System.out.print("Texto a buscar en el nombre: ");
             String texto = teclado.nextLine();
 
-            ArrayList<Producto> encontrados = buscarPorNombre(texto);
+            List<Producto> encontrados = buscarPorNombre(texto);
             if (encontrados.isEmpty()) {
                 System.out.println("[!] No hay productos con «" + texto + "».");
             } else {

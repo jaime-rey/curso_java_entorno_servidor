@@ -15,14 +15,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 // La lista donde guardaremos los objetos Producto
 import java.util.ArrayList;
+import java.util.List;
 
 public class MapeoProductosJDBC {
 
     // MÉTODO 1: lee TODA la tabla y devuelve una lista de objetos Producto.
     // No imprime nada: solo trae los datos. Qué hacer con ellos lo decide quien lo llame
-    public static ArrayList<Producto> obtenerTodosLosProductos() {
+    public static List<Producto> obtenerTodosLosProductos() {
         // La lista empieza vacía
-        ArrayList<Producto> lista = new ArrayList<>();
+        List<Producto> lista = new ArrayList<>();
         String sql = "SELECT id_producto, nombre, precio, stock FROM producto";
 
         try (Connection con = ConexionBD.obtenerConexionTienda();
@@ -76,7 +77,7 @@ public class MapeoProductosJDBC {
 
     public static void main() {
         // 1. Pedimos la lista: MySQL trabaja aquí y la conexión se cierra
-        ArrayList<Producto> catalogo = obtenerTodosLosProductos();
+        List<Producto> catalogo = obtenerTodosLosProductos();
 
         // 2. Desde aquí, solo Java: size() dice cuántos objetos hay
         System.out.println("=== CATÁLOGO (" + catalogo.size() + " productos) ===");

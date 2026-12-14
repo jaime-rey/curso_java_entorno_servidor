@@ -1,16 +1,16 @@
 // El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda;
 
+import java.util.List;
+
 import com.cursojava.tienda.dao.MapeoProductosJDBC;
 import com.cursojava.tienda.modelo.Producto;
 
-// La lista de objetos
-import java.util.ArrayList;
 
 public class ProductoMasValioso {
 
     public static void main() {
-        ArrayList<Producto> catalogo = MapeoProductosJDBC.obtenerTodosLosProductos();
+        List<Producto> catalogo = MapeoProductosJDBC.obtenerTodosLosProductos();
 
         // Guardamos el que lleva el valor más alto hasta ahora
         Producto masValioso = null;

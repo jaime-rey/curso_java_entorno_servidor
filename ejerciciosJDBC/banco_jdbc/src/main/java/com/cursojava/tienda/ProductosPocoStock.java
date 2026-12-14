@@ -1,18 +1,18 @@
 // El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda;
 
+import java.util.List;
+
 import com.cursojava.tienda.dao.MapeoProductosJDBC;
 import com.cursojava.tienda.modelo.Producto;
 
-// La lista de objetos
-import java.util.ArrayList;
 
 // Práctica 3: reutilizamos el método de MapeoProductosJDBC desde OTRA clase
 public class ProductosPocoStock {
 
     public static void main() {
         // NombreDeLaClase.metodo(): el método es static, así que se llama con el nombre de su clase
-        ArrayList<Producto> catalogo = MapeoProductosJDBC.obtenerTodosLosProductos();
+        List<Producto> catalogo = MapeoProductosJDBC.obtenerTodosLosProductos();
 
         System.out.println("=== PRODUCTOS CON MENOS DE 20 UNIDADES ===");
 

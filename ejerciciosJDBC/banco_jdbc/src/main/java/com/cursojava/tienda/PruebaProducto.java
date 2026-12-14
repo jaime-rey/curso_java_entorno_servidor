@@ -6,6 +6,7 @@ import com.cursojava.tienda.servicio.ServicioPrecios;
 
 // La lista de objetos (paso más)
 import java.util.ArrayList;
+import java.util.List;
 
 // Práctica 2: objetos Producto creados a mano, todavía SIN MySQL
 public class PruebaProducto {
@@ -33,7 +34,7 @@ public class PruebaProducto {
         Producto auriculares = new Producto(4, "Auriculares USB Studio", 44.90, 20);
 
         // a) Una lista vacía de objetos Producto...
-        ArrayList<Producto> almacen = new ArrayList<>();
+        List<Producto> almacen = new ArrayList<>();
         // ...y metemos los tres con add()
         almacen.add(teclado);
         almacen.add(webcam);

@@ -4,15 +4,14 @@ package com.cursojava.tienda;
 import com.cursojava.tienda.dao.MapeoProductosJDBC;
 import com.cursojava.tienda.modelo.Producto;
 
-// La lista de objetos y la utilidad para ordenarla
-import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 public class AnalisisCatalogoJava {
 
     public static void main() {
         // Traemos el catálogo de MySQL: después ya no hace falta la base de datos
-        ArrayList<Producto> catalogo = MapeoProductosJDBC.obtenerTodosLosProductos();
+        List<Producto> catalogo = MapeoProductosJDBC.obtenerTodosLosProductos();
 
         // Ordenamos del más caro al más barato (lambda: compara dos precios)
         Collections.sort(catalogo, (a, b) -> Double.compare(b.getPrecio(), a.getPrecio()));
