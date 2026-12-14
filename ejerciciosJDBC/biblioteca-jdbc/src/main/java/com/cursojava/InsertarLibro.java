@@ -21,7 +21,7 @@ public class InsertarLibro {
      * @throws SQLException si falla la conexión o la inserción
      */
     public static int insertar(Libro libro) throws SQLException {
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 PreparedStatement ps = connection.prepareStatement(SQL_INSERT)) {
 
             ps.setInt(1, libro.getIdLibro());

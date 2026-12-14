@@ -30,7 +30,7 @@ public class LibroDAO {
 
     private static List<Libro> consultar(String sql, String autor) throws SQLException {
         List<Libro> libros = new ArrayList<>();
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 PreparedStatement ps = connection.prepareStatement(sql)) {
             if (autor != null) {
                 ps.setString(1, autor);
@@ -54,7 +54,7 @@ public class LibroDAO {
 
     public static int actualizar(Libro libro) throws SQLException {
         String sql = "UPDATE libro SET titulo = ?, autor = ? WHERE id_libro = ?";
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setString(1, libro.getTitulo());
             ps.setString(2, libro.getAutor());
@@ -66,7 +66,7 @@ public class LibroDAO {
     public static int eliminar(int idLibro) throws SQLException {
         String checkSql = "SELECT COUNT(*) FROM prestamo WHERE id_libro = ?";
         String deleteSql = "DELETE FROM libro WHERE id_libro = ?";
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 PreparedStatement check = connection.prepareStatement(checkSql)) {
             check.setInt(1, idLibro);
             try (ResultSet rs = check.executeQuery()) {

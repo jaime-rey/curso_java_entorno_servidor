@@ -17,6 +17,12 @@ public class ConexionBasica {
 
     private static final ArrayList<Libro> libros = new ArrayList<>();
 
+    // Datos de la conexión a la biblioteca: por defecto los de db.properties;
+    // los tests los cambian para usar una base H2 en memoria
+    private static String urlBiblioteca = DB.getProperty("db.url.biblioteca");
+    private static String usuarioBiblioteca = DB.getProperty("db.user");
+    private static String passwordBiblioteca = DB.getProperty("db.password");
+
     private static final String SQL_SELECT = "SELECT id_libro, titulo, autor, disponible FROM libro";
 
     private static Properties cargarPropiedades() {
@@ -38,6 +44,17 @@ public class ConexionBasica {
                 DB.getProperty("db.url"),
                 DB.getProperty("db.user"),
                 DB.getProperty("db.password"));
+    }
+
+    public static Connection getConnectionBiblioteca() throws SQLException {
+        return DriverManager.getConnection(urlBiblioteca, usuarioBiblioteca, passwordBiblioteca);
+    }
+
+    // Solo para los tests: cambia la base de datos que usan los DAO de la biblioteca
+    static void usarBaseDeDatosDePrueba(String url, String usuario, String password) {
+        urlBiblioteca = url;
+        usuarioBiblioteca = usuario;
+        passwordBiblioteca = password;
     }
 
     public static Connection getConnection(String database) throws SQLException {
@@ -67,7 +84,7 @@ public class ConexionBasica {
     }
 
     public static void main(String[] args) {
-        try (Connection connection = getConnection();
+        try (Connection connection = getConnectionBiblioteca();
                 Statement statement = connection.createStatement();
                 ResultSet resultSet = statement.executeQuery(SQL_SELECT)) {
 

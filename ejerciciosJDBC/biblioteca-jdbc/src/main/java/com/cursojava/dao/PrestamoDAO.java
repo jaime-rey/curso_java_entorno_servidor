@@ -24,7 +24,7 @@ public class PrestamoDAO {
                 + "ORDER BY p.id_prestamo";
         List<Prestamo> prestamos = new ArrayList<>();
 
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 PreparedStatement ps = connection.prepareStatement(sql);
                 ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
@@ -51,7 +51,7 @@ public class PrestamoDAO {
                 + "VALUES (?, ?, ?, ?, NULL)";
         String updateBookSql = "UPDATE libro SET disponible = FALSE WHERE id_libro = ?";
 
-        try (Connection connection = ConexionBasica.getConnection()) {
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca()) {
             connection.setAutoCommit(false);
             try {
                 try (PreparedStatement ps = connection.prepareStatement(userSql)) {
@@ -119,7 +119,7 @@ public class PrestamoDAO {
                 + "WHERE id_libro = ? AND fecha_devolucion IS NULL AND id_prestamo <> ?";
         String updateBookSql = "UPDATE libro SET disponible = ? WHERE id_libro = ?";
 
-        try (Connection connection = ConexionBasica.getConnection()) {
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca()) {
             connection.setAutoCommit(false);
             try {
                 int idLibro;
@@ -186,7 +186,7 @@ public class PrestamoDAO {
 
     public static int actualizar(int idPrestamo, int idUsuario, LocalDate fechaPrestamo) throws SQLException {
         String sql = "UPDATE prestamo SET id_usuario = ?, fecha_prestamo = ? WHERE id_prestamo = ?";
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, idUsuario);
             ps.setDate(2, Date.valueOf(fechaPrestamo));

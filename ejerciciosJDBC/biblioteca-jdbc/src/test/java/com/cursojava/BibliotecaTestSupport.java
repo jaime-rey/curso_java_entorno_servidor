@@ -16,6 +16,11 @@ abstract class BibliotecaTestSupport {
 
     private static final String TEST_URL = "jdbc:h2:mem:bibliotecaTest;MODE=MySQL;DB_CLOSE_DELAY=-1";
 
+    // Los DAO de la biblioteca usan la misma base H2 que el esquema de prueba
+    static {
+        ConexionBasica.usarBaseDeDatosDePrueba(TEST_URL, "sa", "");
+    }
+
     @BeforeEach
     void prepararEsquema() throws SQLException {
         prepararEsquema(true);
@@ -77,7 +82,7 @@ abstract class BibliotecaTestSupport {
     }
 
     protected boolean libroDisponible(int idLibro) throws SQLException {
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 var statement = connection.prepareStatement(
                         "SELECT disponible FROM libro WHERE id_libro = ?")) {
             statement.setInt(1, idLibro);

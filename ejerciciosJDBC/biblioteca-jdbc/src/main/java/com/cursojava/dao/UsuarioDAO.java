@@ -18,7 +18,7 @@ public class UsuarioDAO {
         String sql = "SELECT id_usuario, nombre, email FROM usuario ORDER BY id_usuario";
         List<Usuario> usuarios = new ArrayList<>();
 
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 PreparedStatement ps = connection.prepareStatement(sql);
                 ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
@@ -30,7 +30,7 @@ public class UsuarioDAO {
 
     public static Optional<Usuario> buscarPorId(int idUsuario) throws SQLException {
         String sql = "SELECT id_usuario, nombre, email FROM usuario WHERE id_usuario = ?";
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, idUsuario);
             try (ResultSet rs = ps.executeQuery()) {
@@ -49,7 +49,7 @@ public class UsuarioDAO {
 
     public static int actualizar(Usuario usuario) throws SQLException {
         String sql = "UPDATE usuario SET nombre = ?, email = ? WHERE id_usuario = ?";
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setString(1, usuario.getNombre());
             ps.setString(2, usuario.getEmail());
@@ -61,7 +61,7 @@ public class UsuarioDAO {
     public static int eliminar(int idUsuario) throws SQLException {
         String checkSql = "SELECT COUNT(*) FROM prestamo WHERE id_usuario = ?";
         String deleteSql = "DELETE FROM usuario WHERE id_usuario = ?";
-        try (Connection connection = ConexionBasica.getConnection();
+        try (Connection connection = ConexionBasica.getConnectionBiblioteca();
                 PreparedStatement check = connection.prepareStatement(checkSql)) {
             check.setInt(1, idUsuario);
             try (ResultSet rs = check.executeQuery()) {
