@@ -1,4 +1,3 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda.modelo;
 
 import lombok.AllArgsConstructor;

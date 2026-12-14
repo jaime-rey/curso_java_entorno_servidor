@@ -1,15 +1,10 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.biblioteca;
 
 import com.cursojava.conexion.ConexionBD;
 
-// La conexión: con ella controlamos commit() y rollback()
 import java.sql.Connection;
-// Las dos sentencias con huecos ?
 import java.sql.PreparedStatement;
-// El error que da JDBC si algo falla
 import java.sql.SQLException;
-// Para leer lo que escribe el usuario por teclado
 import java.util.Scanner;
 
 public class PrestamoTransaccionBiblioteca {

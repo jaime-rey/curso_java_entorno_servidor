@@ -1,15 +1,11 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda;
 
 import com.cursojava.conexion.ConexionBD;
 import com.cursojava.tienda.dao.MapeoProductosJDBC;
 import com.cursojava.tienda.modelo.Producto;
 
-// La conexión abierta con MySQL
 import java.sql.Connection;
-// La sentencia SQL preparada
 import java.sql.PreparedStatement;
-// El error que da JDBC si algo falla
 import java.sql.SQLException;
 
 public class ActualizarObjetoJDBC {

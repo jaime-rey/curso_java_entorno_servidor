@@ -1,10 +1,8 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda;
 
 import com.cursojava.tienda.dao.InsertarConIdGenerado;
 import com.cursojava.tienda.modelo.Producto;
 
-// Para leer lo que escribe el usuario por teclado
 import java.util.Scanner;
 
 public class InsertarYMostrarId {

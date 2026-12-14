@@ -1,15 +1,10 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.banco;
 
 import com.cursojava.conexion.ConexionBD;
 
-// La conexión abierta con MySQL
 import java.sql.Connection;
-// La sentencia SQL preparada
 import java.sql.PreparedStatement;
-// El error que da JDBC si algo falla
 import java.sql.SQLException;
-// Para leer lo que escribe el usuario por teclado
 import java.util.Scanner;
 
 public class IngresoEnCuenta {

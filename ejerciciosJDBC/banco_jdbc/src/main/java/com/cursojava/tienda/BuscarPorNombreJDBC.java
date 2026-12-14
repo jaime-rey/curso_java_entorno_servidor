@@ -1,20 +1,13 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda;
 
 import com.cursojava.conexion.ConexionBD;
 import com.cursojava.tienda.modelo.Producto;
 
-// La conexión abierta con MySQL
 import java.sql.Connection;
-// La sentencia SQL preparada
 import java.sql.PreparedStatement;
-// Las filas que nos devuelve un SELECT
 import java.sql.ResultSet;
-// El error que da JDBC si algo falla
 import java.sql.SQLException;
-// La lista donde guardamos los productos
 import java.util.ArrayList;
-// Para leer lo que escribe el usuario por teclado
 import java.util.List;
 import java.util.Scanner;
 

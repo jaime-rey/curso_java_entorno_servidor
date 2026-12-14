@@ -1,11 +1,9 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda;
 
 import com.cursojava.tienda.dao.MapeoProductosJDBC;
 import com.cursojava.tienda.modelo.Producto;
 import com.cursojava.tienda.servicio.ServicioPrecios;
 
-// Para leer lo que se escribe por teclado
 import java.util.Scanner;
 
 // Práctica 4: buscar un producto por su número, comprobando el null

@@ -1,18 +1,12 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda.dao;
 
 import com.cursojava.conexion.ConexionBD;
 import com.cursojava.tienda.modelo.Producto;
 
-// La conexión abierta con MySQL
 import java.sql.Connection;
-// La sentencia INSERT con huecos ?
 import java.sql.PreparedStatement;
-// Para leer el número que ha puesto MySQL
 import java.sql.ResultSet;
-// El error que da JDBC si algo falla
 import java.sql.SQLException;
-// De aquí sale la constante RETURN_GENERATED_KEYS
 import java.sql.Statement;
 
 public class InsertarConIdGenerado {

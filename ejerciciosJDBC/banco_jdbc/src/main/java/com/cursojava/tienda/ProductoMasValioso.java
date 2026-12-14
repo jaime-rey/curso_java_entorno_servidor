@@ -1,11 +1,9 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda;
 
 import java.util.List;
 
 import com.cursojava.tienda.dao.MapeoProductosJDBC;
 import com.cursojava.tienda.modelo.Producto;
-
 
 public class ProductoMasValioso {
 

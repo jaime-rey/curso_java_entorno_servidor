@@ -1,4 +1,3 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda;
 
 import java.util.List;

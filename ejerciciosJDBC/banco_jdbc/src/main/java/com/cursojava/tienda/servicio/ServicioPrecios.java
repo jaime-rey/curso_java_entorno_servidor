@@ -1,4 +1,3 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda.servicio;
 
 // Las reglas de precios de la tienda. No guarda datos: solo calcula.

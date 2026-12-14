@@ -1,10 +1,8 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda;
 
 import com.cursojava.tienda.modelo.Producto;
 import com.cursojava.tienda.servicio.ServicioPrecios;
 
-// La lista de objetos (paso más)
 import java.util.ArrayList;
 import java.util.List;
 

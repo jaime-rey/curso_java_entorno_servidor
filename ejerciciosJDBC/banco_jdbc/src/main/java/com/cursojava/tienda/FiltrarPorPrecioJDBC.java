@@ -1,22 +1,19 @@
-// El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda;
 
 import com.cursojava.conexion.ConexionBD;
 import com.cursojava.tienda.modelo.Producto;
 
-// La conexión abierta con MySQL
 import java.sql.Connection;
-// La sentencia SQL preparada
 import java.sql.PreparedStatement;
-// Las filas que nos devuelve un SELECT
 import java.sql.ResultSet;
-// El error que da JDBC si algo falla
 import java.sql.SQLException;
-// La lista donde guardamos los productos
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class FiltrarPorPrecioJDBC {
+
+    private static final Scanner SC = new Scanner(System.in);
 
     // Devuelve los productos con precio <= precioMaximo, del más barato al más caro
     public static List<Producto> buscarMasBaratosQue(double precioMaximo) {
@@ -48,5 +45,30 @@ public class FiltrarPorPrecioJDBC {
             System.out.println(p);
         }
         System.out.println("Productos de 50 € o menos: " + baratos.size());
+
+        String input = pedirDecimal("Introduce el precio máximo: ", 0, Double.MAX_VALUE) + "";
+        double precioMaximo = Double.parseDouble(input);
+        List<Producto> filtrados = buscarMasBaratosQue(precioMaximo);
+        System.out.println("=== PRODUCTOS DE " + precioMaximo + " € O MENOS ===");
+        for (Producto p : filtrados) {
+            System.out.println(p);
+        }
+        System.out.println("Productos de " + precioMaximo + " € o menos: " + filtrados.size());
+
+    }
+
+    public static double pedirDecimal(String mensaje, double min, double max) {
+        while (true) {
+            System.out.print(mensaje);
+            try {
+                double dato = Double.parseDouble(SC.nextLine().trim().replace(',', '.'));
+                if (dato >= min && dato <= max) {
+                    return dato;
+                }
+                System.out.println("Debe estar entre " + min + " y " + max);
+            } catch (NumberFormatException _) {
+                System.out.println("No es un número, inténtalo de nuevo");
+            }
+        }
     }
 }
