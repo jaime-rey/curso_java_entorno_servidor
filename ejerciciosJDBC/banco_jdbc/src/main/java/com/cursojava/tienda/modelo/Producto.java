@@ -1,8 +1,6 @@
 // El paquete (la carpeta) donde está esta clase
 package com.cursojava.tienda.modelo;
 
-import com.cursojava.tienda.servicio.ServicioPrecios;
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,7 +16,8 @@ import lombok.ToString;
 @AllArgsConstructor
 public class Producto {
 
-    // ATRIBUTOS: uno por cada columna de la tabla (private = solo se tocan desde aquí)
+    // ATRIBUTOS: uno por cada columna de la tabla (private = solo se tocan desde
+    // aquí)
     // La columna id_producto
     private int idProducto;
     // La columna nombre
@@ -28,9 +27,11 @@ public class Producto {
     // La columna stock
     private int stock;
 
-    // CONSTRUCTOR 2, sin el id: para un producto NUEVO que todavía no está en MySQL.
+    // CONSTRUCTOR 2, sin el id: para un producto NUEVO que todavía no está en
+    // MySQL.
     // Lombok solo genera el constructor con todos los campos (el que lleva el id),
-    // así que este lo escribimos a mano. Su número será 0 hasta que MySQL le ponga uno
+    // así que este lo escribimos a mano. Su número será 0 hasta que MySQL le ponga
+    // uno
     public Producto(String nombre, double precio, int stock) {
         this(0, nombre, precio, stock);
     }

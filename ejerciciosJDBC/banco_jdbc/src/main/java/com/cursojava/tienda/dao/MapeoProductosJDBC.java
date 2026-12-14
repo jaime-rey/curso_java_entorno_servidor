@@ -94,11 +94,12 @@ public class MapeoProductosJDBC {
         System.out.println("Valor del almacén: " + String.format("%.2f", valorAlmacen) + " €");
 
         // 3. Buscamos un solo producto
-        Producto buscado = buscarPorId(2);
+        Producto buscado = buscarPorId(1);
         // ¡Siempre comprobar null antes de usarlo!
         if (buscado != null) {
-            System.out.println("Encontrado: " + buscado.getNombre() + " | Con IVA: "
-                    + String.format("%.2f", ServicioPrecios.precioConIva(buscado.getPrecio())) + " €");
+            System.out
+                    .println("Encontrado: ID: " + buscado.getIdProducto() + " | " + buscado.getNombre() + " | Con IVA: "
+                            + String.format("%.2f", ServicioPrecios.precioConIva(buscado.getPrecio())) + " €");
         } else {
             System.out.println("[!] No existe ese producto.");
         }

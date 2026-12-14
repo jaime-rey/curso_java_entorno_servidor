@@ -6,12 +6,12 @@ import java.util.List;
 import com.cursojava.tienda.dao.MapeoProductosJDBC;
 import com.cursojava.tienda.modelo.Producto;
 
-
 // Práctica 3: reutilizamos el método de MapeoProductosJDBC desde OTRA clase
 public class ProductosPocoStock {
 
     public static void main() {
-        // NombreDeLaClase.metodo(): el método es static, así que se llama con el nombre de su clase
+        // NombreDeLaClase.metodo(): el método es static, así que se llama con el nombre
+        // de su clase
         List<Producto> catalogo = MapeoProductosJDBC.obtenerTodosLosProductos();
 
         System.out.println("=== PRODUCTOS CON MENOS DE 20 UNIDADES ===");
