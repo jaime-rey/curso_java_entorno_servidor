@@ -9,11 +9,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
+
+import utils.*;
 
 public class FiltrarPorPrecioJDBC {
-
-    private static final Scanner SC = new Scanner(System.in);
 
     // Devuelve los productos con precio <= precioMaximo, del más barato al más caro
     public static List<Producto> buscarMasBaratosQue(double precioMaximo) {
@@ -46,8 +45,7 @@ public class FiltrarPorPrecioJDBC {
         }
         System.out.println("Productos de 50 € o menos: " + baratos.size());
 
-        String input = pedirDecimal("Introduce el precio máximo: ", 0, Double.MAX_VALUE) + "";
-        double precioMaximo = Double.parseDouble(input);
+        double precioMaximo = Teclado.pedirDecimal("Introduce el precio máximo: ", 0, Double.MAX_VALUE);
         List<Producto> filtrados = buscarMasBaratosQue(precioMaximo);
         System.out.println("=== PRODUCTOS DE " + precioMaximo + " € O MENOS ===");
         for (Producto p : filtrados) {
@@ -55,20 +53,5 @@ public class FiltrarPorPrecioJDBC {
         }
         System.out.println("Productos de " + precioMaximo + " € o menos: " + filtrados.size());
 
-    }
-
-    public static double pedirDecimal(String mensaje, double min, double max) {
-        while (true) {
-            System.out.print(mensaje);
-            try {
-                double dato = Double.parseDouble(SC.nextLine().trim().replace(',', '.'));
-                if (dato >= min && dato <= max) {
-                    return dato;
-                }
-                System.out.println("Debe estar entre " + min + " y " + max);
-            } catch (NumberFormatException _) {
-                System.out.println("No es un número, inténtalo de nuevo");
-            }
-        }
     }
 }
