@@ -20,7 +20,8 @@ import java.util.List;
 public class MapeoProductosJDBC {
 
     // MÉTODO 1: lee TODA la tabla y devuelve una lista de objetos Producto.
-    // No imprime nada: solo trae los datos. Qué hacer con ellos lo decide quien lo llame
+    // No imprime nada: solo trae los datos. Qué hacer con ellos lo decide quien lo
+    // llame
     public static List<Producto> obtenerTodosLosProductos() {
         // La lista empieza vacía
         List<Producto> lista = new ArrayList<>();
@@ -82,7 +83,7 @@ public class MapeoProductosJDBC {
         // 2. Desde aquí, solo Java: size() dice cuántos objetos hay
         System.out.println("=== CATÁLOGO (" + catalogo.size() + " productos) ===");
 
-        // Para sumar el valor de todo el almacén
+        // Para sumar el valor del almacén completo
         double valorAlmacen = 0;
         // for-each: una vuelta por cada objeto de la lista
         for (Producto p : catalogo) {
