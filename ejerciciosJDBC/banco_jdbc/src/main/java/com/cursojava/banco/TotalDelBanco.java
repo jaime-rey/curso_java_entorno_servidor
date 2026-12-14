@@ -1,4 +1,6 @@
-package com.cursojava;
+package com.cursojava.banco;
+
+import com.cursojava.conexion.ConexionBD;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

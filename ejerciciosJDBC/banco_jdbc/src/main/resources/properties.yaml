@@ -4,6 +4,8 @@ bd:
   url: jdbc:mysql://localhost:3307/banco_jdbc
   # NUEVO (práctica 6): la base de datos de la biblioteca. Mismo usuario y contraseña
   url_biblioteca: jdbc:mysql://localhost:3307/biblioteca
+  # NUEVO (día 23): la base de datos de la tienda de prácticas
+  url_tienda: jdbc:mysql://localhost:3307/tienda_objetos
   usuario: root
   # Cambia 1234 por TU contraseña
   password: "root"

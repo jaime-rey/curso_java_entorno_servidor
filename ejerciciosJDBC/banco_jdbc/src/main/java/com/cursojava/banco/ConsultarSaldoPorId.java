@@ -1,5 +1,7 @@
 // El paquete (la carpeta) donde está esta clase
-package com.cursojava;
+package com.cursojava.banco;
+
+import com.cursojava.conexion.ConexionBD;
 
 // La conexión abierta con MySQL
 import java.sql.Connection;

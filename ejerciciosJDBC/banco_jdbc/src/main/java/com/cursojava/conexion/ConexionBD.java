@@ -1,4 +1,4 @@
-package com.cursojava;
+package com.cursojava.conexion;
 
 import java.io.InputStream;
 import java.sql.Connection;
@@ -19,6 +19,7 @@ public class ConexionBD {
     // cambian
     private static final String URL;
     private static final String URL_BIBLIOTECA;
+    private static final String URL_TIENDA;
     private static final String USUARIO;
     private static final String PASSWORD;
 
@@ -31,6 +32,7 @@ public class ConexionBD {
             Map<String, Map<String, String>> datos = new Yaml().load(entrada);
             URL = datos.get("bd").get("url");
             URL_BIBLIOTECA = datos.get("bd").get("url_biblioteca");
+            URL_TIENDA = datos.get("bd").get("url_tienda");
             USUARIO = datos.get("bd").get("usuario");
             PASSWORD = datos.get("bd").get("password");
         } catch (java.io.IOException e) {
@@ -50,5 +52,11 @@ public class ConexionBD {
     public static Connection obtenerConexionBiblioteca() throws SQLException {
         // Mismo usuario y contraseña: solo cambia la dirección
         return DriverManager.getConnection(URL_BIBLIOTECA, USUARIO, PASSWORD);
+    }
+
+    // NUEVO (día 23): lo mismo, pero con la base de datos tienda_objetos
+    public static Connection obtenerConexionTienda() throws SQLException {
+        // Mismo usuario y contraseña: solo cambia la dirección
+        return DriverManager.getConnection(URL_TIENDA, USUARIO, PASSWORD);
     }
 }
