@@ -1,7 +1,8 @@
 -- SQLBook: Code
 -- Active: 1795011690827@@127.0.0.1@3307@prueba_restricciones
 -- Active: 1795011690827@@127.0.0.1@3307@prueba_restricciones
--- SCRIPT DE PARTIDA DE LA ACADEMIA: se puede ejecutar todas las veces que quieras
+-- ATENCIÓN: este script borra academia_pro y todos sus datos si ya existe.
+-- Ejecútalo solo cuando quieras crear la base desde cero y tengas copia de seguridad.
 DROP DATABASE IF EXISTS academia_pro;
 CREATE DATABASE academia_pro;
 USE academia_pro;

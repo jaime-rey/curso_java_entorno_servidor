@@ -41,6 +41,8 @@ yarn-error.log*
 
 # Credenciales locales de bases de datos (se sube solo la plantilla .example)
 db.properties
+# Configuración de pruebas: únicamente H2 en memoria, nunca credenciales reales.
+!ejerciciosJDBC/biblioteca-jdbc/src/test/resources/db.properties
 .env
 .env.*
 !.env.example

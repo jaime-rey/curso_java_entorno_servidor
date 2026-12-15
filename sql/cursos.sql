@@ -28,7 +28,7 @@ FROM alumno a
 INNER JOIN matricula m ON a.id_alumno = m.id_alumno
 INNER JOIN curso c ON m.id_curso = c.id_curso
 GROUP BY a.id_alumno, a.nombre
-HAVING total_pagado > 180
+HAVING total_pagado > 300
 ORDER BY total_pagado DESC;
 -- SQLBook: Code
 SELECT * FROM matricula;
