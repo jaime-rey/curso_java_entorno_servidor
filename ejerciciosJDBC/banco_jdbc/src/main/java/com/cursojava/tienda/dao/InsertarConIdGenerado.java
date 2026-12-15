@@ -16,7 +16,8 @@ public class InsertarConIdGenerado {
         // No escribimos id_producto: lo pone MySQL
         String sql = "INSERT INTO producto (nombre, precio, stock) VALUES (?, ?, ?)";
 
-        // PASO 1: RETURN_GENERATED_KEYS = «MySQL, cuando insertes, dime qué número has puesto»
+        // PASO 1: RETURN_GENERATED_KEYS = «MySQL, cuando insertes, dime qué número has
+        // puesto»
         try (Connection con = ConexionBD.obtenerConexionTienda();
                 PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
@@ -26,7 +27,8 @@ public class InsertarConIdGenerado {
             ps.setInt(3, nuevo.getStock());
             int filas = ps.executeUpdate();
 
-            // PASO 2: getGeneratedKeys() devuelve el número nuevo, como si fuera un SELECT de una fila
+            // PASO 2: getGeneratedKeys() devuelve el número nuevo, como si fuera un SELECT
+            // de una fila
             ResultSet rsClaves = ps.getGeneratedKeys();
             if (rsClaves.next()) {
                 // Columna 1: el número que ha puesto MySQL

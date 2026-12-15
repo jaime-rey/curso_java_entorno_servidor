@@ -1,11 +1,11 @@
 # Datos para conectar con MySQL. Solo se tocan aquí: ConexionBD los lee de este archivo.
 bd:
   # Servidor, puerto y base de datos a la que nos conectamos
-  url: jdbc:mysql://localhost:3307/banco_jdbc
+  url: jdbc:mysql://localhost:3306/banco_jdbc
   # NUEVO (práctica 6): la base de datos de la biblioteca. Mismo usuario y contraseña
-  url_biblioteca: jdbc:mysql://localhost:3307/biblioteca
+  url_biblioteca: jdbc:mysql://localhost:3306/biblioteca
   # NUEVO (día 23): la base de datos de la tienda de prácticas
-  url_tienda: jdbc:mysql://localhost:3307/tienda_objetos
+  url_tienda: jdbc:mysql://localhost:3306/tienda_objetos
   usuario: root
   # Cambia 1234 por TU contraseña
   password: "root"

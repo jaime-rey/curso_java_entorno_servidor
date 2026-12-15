@@ -27,14 +27,8 @@ public class MapeoProductosJDBC {
 
             // Una vuelta por cada fila
             while (rs.next()) {
-                // Leemos las 4 columnas de esta fila
-                int id = rs.getInt("id_producto");
-                String nombre = rs.getString("nombre");
-                double precio = rs.getDouble("precio");
-                int stock = rs.getInt("stock");
-
                 // EL MAPEO: con los 4 datos fabricamos un objeto Producto...
-                Producto p = new Producto(id, nombre, precio, stock);
+                Producto p = mapeoProducto(rs);
                 // ... y lo guardamos en la lista
                 lista.add(p);
             }
@@ -61,13 +55,23 @@ public class MapeoProductosJDBC {
 
             // Por la clave primaria llega UNA fila o NINGUNA: basta con un if
             if (rs.next()) {
-                encontrado = new Producto(rs.getInt("id_producto"), rs.getString("nombre"),
-                        rs.getDouble("precio"), rs.getInt("stock"));
+                encontrado = mapeoProducto(rs);
             }
         } catch (SQLException e) {
             System.out.println("[X] Error al buscar el producto: " + e.getMessage());
         }
         return encontrado;
+    }
+
+    private static Producto mapeoProducto(ResultSet rs) throws SQLException {
+        if (rs != null) {
+            return new Producto(
+                    rs.getInt("id_producto"),
+                    rs.getString("nombre"),
+                    rs.getDouble("precio"),
+                    rs.getInt("stock"));
+        }
+        return null; // Si rs es null, devolvemos null
     }
 
     public static void main() {
