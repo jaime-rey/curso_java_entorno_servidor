@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club de lectura Ucademy</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <h1>Club de lectura Ucademy</h1>
+    <h2>Libros elegidos</h2>
+    <table>
+        <caption>Lecturas</caption>
+        <thead>
+            <tr>
+                <th>Libro</th>
+                <th>Autor</th>
+                <th>Año</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>El principito</td>
+                <td>Zacarias Satrustegui</td>
+                <td>1940</td>
+            </tr>
+            <tr>
+                <td>Harry Potter</td>
+                <td>J.K.Rowling</td>
+                <td>1999</td>
+            </tr>
+            <tr>
+                <td>El señor de los anillos</td>
+                <td>J.R. Tolkien</td>
+                <td>1998</td>
+            </tr>
+        </tbody>
+        <tfoot>
+
+            <tr>
+                <td colspan="3">¿Propones otro? Díselo al grupo</td>
+            </tr>
+        </tfoot>
+    </table>
+    <h2>Apúntate</h2>
+    <form action="index.html" method="get">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" required>
+        <label for="genero">Género favorito</label>
+        <select id="genero" name="genero">
+            <option value="novela">Novela</option>
+            <option value="poesia">Poesía</option>
+            <option value="ensayo">Ensayo</option>
+        </select>
+        <p>¿Cómo lees?</p>
+        <input type="radio" id="papel" name="formato" value="papel" checked>
+        <label for="papel">En papel</label>
+        <input type="radio" id="ebook" name="formato" value="ebook">
+        <label for="ebook">En libro electrónico</label>
+
+        <button type="submit">Apuntarme al club</button>
+    </form>
+
+</body>
+
+</html>
