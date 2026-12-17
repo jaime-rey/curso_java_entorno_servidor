@@ -46,3 +46,6 @@ db.properties
 .env
 .env.*
 !.env.example
+
+# Datos de conexión locales de banco_jdbc (puerto y contraseña de cada equipo)
+properties-local.yaml

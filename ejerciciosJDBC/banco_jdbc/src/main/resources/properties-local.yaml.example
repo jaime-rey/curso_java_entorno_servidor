@@ -1,0 +1,8 @@
+# Copia este fichero como properties-local.yaml (en esta misma carpeta)
+# y pon el puerto y la contraseña de tu MySQL. properties-local.yaml no se sube a git.
+bd:
+  url: jdbc:mysql://localhost:3306/banco_jdbc
+  url_biblioteca: jdbc:mysql://localhost:3306/biblioteca
+  url_tienda: jdbc:mysql://localhost:3306/tienda_objetos
+  usuario: root
+  password: "TU_PASSWORD"

@@ -1,0 +1,6 @@
+# Datos para conectar con MySQL. ConexionBD los lee de este archivo.
+# Tu puerto y tu contraseña reales van en properties-local.yaml (no se sube a git).
+bd:
+  url: jdbc:mysql://localhost:3306/tiendajdbc
+  usuario: root
+  password: "TU_PASSWORD"

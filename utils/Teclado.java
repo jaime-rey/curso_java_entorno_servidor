@@ -1,5 +1,6 @@
 package utils;
 
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 /**
@@ -92,6 +93,38 @@ public final class Teclado {
         return pedirDecimal(mensaje, -Double.MAX_VALUE, Double.MAX_VALUE);
     }
 
+    /** Pide un decimal (con punto o coma) mayor o igual que min. */
+    public static double pedirDecimal(String mensaje, double min) {
+        while (true) {
+            System.out.print(mensaje);
+            try {
+                double dato = Double.parseDouble(SC.nextLine().trim().replace(',', '.'));
+                if (dato >= min) {
+                    return dato;
+                }
+                System.out.println("Debe ser al menos " + min);
+            } catch (NumberFormatException e) {
+                System.out.println("No es un número, inténtalo de nuevo");
+            }
+        }
+    }
+
+    /** Pide un decimal estrictamente positivo (> 0). */
+    public static double pedirDecimalPositivo(String mensaje) {
+        while (true) {
+            System.out.print(mensaje);
+            try {
+                double dato = Double.parseDouble(SC.nextLine().trim().replace(',', '.'));
+                if (dato > 0) {
+                    return dato;
+                }
+                System.out.println("Debe ser mayor que 0");
+            } catch (NumberFormatException e) {
+                System.out.println("No es un número, inténtalo de nuevo");
+            }
+        }
+    }
+
     /** Pide un decimal (con punto o coma) dentro del rango [min, max]. */
     public static double pedirDecimal(String mensaje, double min, double max) {
         while (true) {
@@ -102,6 +135,36 @@ public final class Teclado {
                     return dato;
                 }
                 System.out.println("Debe estar entre " + min + " y " + max);
+            } catch (NumberFormatException e) {
+                System.out.println("No es un número, inténtalo de nuevo");
+            }
+        }
+    }
+
+    // ---------- BigDecimal (para dinero: evita los errores de precisión del double) ----------
+
+    /** Pide un BigDecimal (con punto o coma) y repite hasta que sea válido. */
+    public static BigDecimal pedirBigDecimal(String mensaje) {
+        while (true) {
+            System.out.print(mensaje);
+            try {
+                return new BigDecimal(SC.nextLine().trim().replace(',', '.'));
+            } catch (NumberFormatException e) {
+                System.out.println("No es un número, inténtalo de nuevo");
+            }
+        }
+    }
+
+    /** Pide un BigDecimal estrictamente positivo (> 0). */
+    public static BigDecimal pedirBigDecimalPositivo(String mensaje) {
+        while (true) {
+            System.out.print(mensaje);
+            try {
+                BigDecimal dato = new BigDecimal(SC.nextLine().trim().replace(',', '.'));
+                if (dato.signum() > 0) {
+                    return dato;
+                }
+                System.out.println("Debe ser mayor que 0");
             } catch (NumberFormatException e) {
                 System.out.println("No es un número, inténtalo de nuevo");
             }

@@ -1,11 +1,13 @@
-# Datos para conectar con MySQL. Solo se tocan aquí: ConexionBD los lee de este archivo.
+# Datos para conectar con MySQL. ConexionBD los lee de este archivo.
+# Aquí van los valores por defecto del curso (puerto 3306, usuario root).
+# Tu puerto y tu contraseña van en properties-local.yaml, que no se sube a git.
 bd:
   # Servidor, puerto y base de datos a la que nos conectamos
   url: jdbc:mysql://localhost:3306/banco_jdbc
-  # NUEVO (práctica 6): la base de datos de la biblioteca. Mismo usuario y contraseña
+  # La base de datos de la biblioteca. Mismo usuario y contraseña
   url_biblioteca: jdbc:mysql://localhost:3306/biblioteca
-  # NUEVO (día 23): la base de datos de la tienda de prácticas
+  # La base de datos de la tienda de prácticas
   url_tienda: jdbc:mysql://localhost:3306/tienda_objetos
   usuario: root
-  # Cambia 1234 por TU contraseña
-  password: "root"
+  # Cambia TU_PASSWORD por tu contraseña, o ponla en properties-local.yaml
+  password: "TU_PASSWORD"

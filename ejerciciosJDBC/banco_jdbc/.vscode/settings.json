@@ -12,5 +12,9 @@
             ]
         }
     },
-    "terminal.integrated.defaultProfile.windows": "PowerShell UTF-8"
+    "terminal.integrated.defaultProfile.windows": "PowerShell UTF-8",
+    "sonarlint.connectedMode.project": {
+        "connectionId": "jaime-rey",
+        "projectKey": "jaime-rey_curso_java_entorno_servidor"
+    }
 }

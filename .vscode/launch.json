@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "PruebaListarDAO",
+            "request": "launch",
+            "mainClass": "com.cursojava.tienda.PruebaListarDAO",
+            "projectName": "com.cursojava-banco-jdbc"
+        },
+        {
+            "type": "java",
             "name": "EstadisticasTiendaJDBC",
             "request": "launch",
             "mainClass": "com.cursojava.EstadisticasTiendaJDBC",
