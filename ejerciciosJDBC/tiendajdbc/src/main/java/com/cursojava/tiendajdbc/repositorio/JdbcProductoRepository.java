@@ -1,8 +1,4 @@
-package com.cursojava.tiendajdbc.dao;
-
-import com.cursojava.tiendajdbc.conexion.ConexionBD;
-import com.cursojava.tiendajdbc.modelo.Producto;
-import lombok.extern.slf4j.Slf4j;
+package com.cursojava.tiendajdbc.repositorio;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,13 +13,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-// EL «ENCARGADO DEL ALMACÉN» de la tabla producto: la ÚNICA clase que escribe SQL sobre esa tabla.
-// Los precios viajan como BigDecimal en ambos sentidos (setBigDecimal/getBigDecimal), que es lo
-// que se corresponde con la columna DECIMAL(10, 2) en MySQL.
-@Slf4j
-public class ProductoDAO {
+import com.cursojava.tiendajdbc.conexion.ConexionBD;
+import com.cursojava.tiendajdbc.modelo.Producto;
 
-    // ===== 1. CREATE: guardar un producto nuevo =====
+import lombok.extern.slf4j.Slf4j;
+
+// Implementación JDBC del repositorio de productos: la ÚNICA clase que
+// escribe SQL sobre la tabla producto. Precios en BigDecimal para encajar
+// con DECIMAL(10, 2).
+@Slf4j
+public class JdbcProductoRepository implements ProductoRepository {
+
+    @Override
     public boolean insertar(Producto p) {
         String sql = "INSERT INTO producto (nombre, precio, stock) VALUES (?, ?, ?)";
         try (Connection con = ConexionBD.obtenerConexion();
@@ -44,7 +45,7 @@ public class ProductoDAO {
         }
     }
 
-    // ===== 2. READ (todos) =====
+    @Override
     public List<Producto> listarTodos() {
         List<Producto> lista = new ArrayList<>();
         String sql = "SELECT id_producto, nombre, precio, stock FROM producto ORDER BY id_producto";
@@ -60,7 +61,7 @@ public class ProductoDAO {
         return lista;
     }
 
-    // ===== 3. READ (uno por id) =====
+    @Override
     public Producto buscarPorId(int id) {
         Producto encontrado = null;
         String sql = "SELECT id_producto, nombre, precio, stock FROM producto WHERE id_producto = ?";
@@ -78,9 +79,7 @@ public class ProductoDAO {
         return encontrado;
     }
 
-    // ===== 3.b READ (varios por ids) con WHERE ... IN (?, ?, ...) =====
-    // Devuelve un Map id -> Producto. Los ids que no existan simplemente no
-    // estarán.
+    @Override
     public Map<Integer, Producto> buscarPorIds(Collection<Integer> ids) {
         if (ids == null || ids.isEmpty()) {
             return Collections.emptyMap();
@@ -107,7 +106,7 @@ public class ProductoDAO {
         return encontrados;
     }
 
-    // ===== 4. UPDATE =====
+    @Override
     public boolean actualizar(Producto p) {
         String sql = "UPDATE producto SET nombre = ?, precio = ?, stock = ? WHERE id_producto = ?";
         try (Connection con = ConexionBD.obtenerConexion();
@@ -123,7 +122,7 @@ public class ProductoDAO {
         }
     }
 
-    // ===== 5. DELETE =====
+    @Override
     public boolean eliminar(int id) {
         String sql = "DELETE FROM producto WHERE id_producto = ?";
         try (Connection con = ConexionBD.obtenerConexion();
@@ -137,8 +136,10 @@ public class ProductoDAO {
     }
 
     // Busca productos cuyo nombre contenga el texto (case-insensitive por la
-    // collation utf8mb4_unicode_ci). Los % y _ del texto se escapan para que no
-    // actúen como comodines: buscar "50%" significa "50%", no "cualquier cosa".
+    // collation utf8mb4_unicode_ci). Los % y _ del input se escapan para que
+    // no actúen como comodines: buscar "50%" significa "50%", no "cualquier
+    // cosa".
+    @Override
     public List<Producto> buscarPorNombre(String nombre) {
         List<Producto> encontrados = new ArrayList<>();
         String sql = "SELECT id_producto, nombre, precio, stock FROM producto"
@@ -161,7 +162,7 @@ public class ProductoDAO {
         return encontrados;
     }
 
-    // ===== EJERCICIO: productos con stock por debajo de un umbral =====
+    @Override
     public List<Producto> listarConStockBajo(int umbral) {
         List<Producto> lista = new ArrayList<>();
         String sql = "SELECT id_producto, nombre, precio, stock FROM producto"
@@ -180,7 +181,7 @@ public class ProductoDAO {
         return lista;
     }
 
-    // ===== EJERCICIO: actualizar SOLO el stock (más barato que un UPDATE completo) =====
+    @Override
     public boolean actualizarStock(int id, int nuevoStock) {
         String sql = "UPDATE producto SET stock = ? WHERE id_producto = ?";
         try (Connection con = ConexionBD.obtenerConexion();
@@ -194,7 +195,7 @@ public class ProductoDAO {
         }
     }
 
-    // ===== EJERCICIO: contar productos sin traérselos todos =====
+    @Override
     public int contarTotalProductos() {
         String sql = "SELECT COUNT(*) FROM producto";
         try (Connection con = ConexionBD.obtenerConexion();
@@ -209,7 +210,6 @@ public class ProductoDAO {
         return 0;
     }
 
-    // AYUDANTE: convierte la fila actual del ResultSet en un Producto.
     private Producto mapearProducto(ResultSet rs) throws SQLException {
         return new Producto(
                 rs.getInt("id_producto"),

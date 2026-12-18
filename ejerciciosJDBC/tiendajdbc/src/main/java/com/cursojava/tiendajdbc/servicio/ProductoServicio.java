@@ -4,19 +4,19 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Optional;
 
-import com.cursojava.tiendajdbc.dao.ProductoDAO;
 import com.cursojava.tiendajdbc.modelo.Producto;
+import com.cursojava.tiendajdbc.repositorio.ProductoRepository;
 
 public class ProductoServicio {
     private static final BigDecimal CIEN = new BigDecimal("100");
-    private final ProductoDAO dao;
+    private final ProductoRepository repo;
 
-    public ProductoServicio(ProductoDAO dao) {
-        this.dao = dao;
+    public ProductoServicio(ProductoRepository repo) {
+        this.repo = repo;
     }
 
     public Optional<Producto> subirPrecio(int id, BigDecimal porcentaje) {
-        var producto = dao.buscarPorId(id);
+        var producto = repo.buscarPorId(id);
         if (producto == null) {
             return Optional.empty();
         }
@@ -26,7 +26,6 @@ public class ProductoServicio {
                 .multiply(multiplicador)
                 .setScale(2, RoundingMode.HALF_UP);
         producto.setPrecio(nuevo);
-        return dao.actualizar(producto) ? Optional.of(producto) : Optional.empty();
+        return repo.actualizar(producto) ? Optional.of(producto) : Optional.empty();
     }
-
 }

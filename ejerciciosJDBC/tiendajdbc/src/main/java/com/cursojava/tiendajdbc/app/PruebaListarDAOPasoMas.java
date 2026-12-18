@@ -1,6 +1,7 @@
 package com.cursojava.tiendajdbc.app;
 
-import com.cursojava.tiendajdbc.dao.ProductoDAO;
+import com.cursojava.tiendajdbc.repositorio.JdbcProductoRepository;
+import com.cursojava.tiendajdbc.repositorio.ProductoRepository;
 import com.cursojava.tiendajdbc.modelo.Producto;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -15,10 +16,10 @@ import lombok.extern.slf4j.Slf4j;
 public class PruebaListarDAOPasoMas {
 
     public static void main() {
-        ProductoDAO dao = new ProductoDAO();
+        ProductoRepository repo = new JdbcProductoRepository();
 
         List<Integer> ids = Arrays.asList(1, 3, 99);
-        Map<Integer, Producto> encontrados = dao.buscarPorIds(ids);
+        Map<Integer, Producto> encontrados = repo.buscarPorIds(ids);
 
         log.info("=== BUSCAR VARIOS ===");
         for (Integer id : ids) {
@@ -31,7 +32,7 @@ public class PruebaListarDAOPasoMas {
         }
         log.info("Encontrados: {} de {}", encontrados.size(), ids.size());
 
-        List<Producto> catalogo = dao.listarTodos();
+        List<Producto> catalogo = repo.listarTodos();
         BigDecimal media = catalogo.isEmpty()
                 ? BigDecimal.ZERO
                 : catalogo.stream()

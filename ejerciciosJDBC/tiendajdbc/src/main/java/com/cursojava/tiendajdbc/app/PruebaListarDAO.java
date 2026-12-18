@@ -1,6 +1,7 @@
 package com.cursojava.tiendajdbc.app;
 
-import com.cursojava.tiendajdbc.dao.ProductoDAO;
+import com.cursojava.tiendajdbc.repositorio.JdbcProductoRepository;
+import com.cursojava.tiendajdbc.repositorio.ProductoRepository;
 import com.cursojava.tiendajdbc.modelo.Producto;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
@@ -10,20 +11,20 @@ import lombok.extern.slf4j.Slf4j;
 public class PruebaListarDAO {
 
     public static void main() {
-        ProductoDAO dao = new ProductoDAO();
+        ProductoRepository repo = new JdbcProductoRepository();
 
-        List<Producto> catalogo = dao.listarTodos();
+        List<Producto> catalogo = repo.listarTodos();
         log.info("=== CATÁLOGO ({} productos) ===", catalogo.size());
         for (Producto p : catalogo) {
             log.info("{}", p);
         }
 
-        Producto monitor = dao.buscarPorId(3);
+        Producto monitor = repo.buscarPorId(3);
         if (monitor != null) {
             log.info("Producto 3: {}", monitor.getNombre());
         }
 
-        Producto fantasma = dao.buscarPorId(99);
+        Producto fantasma = repo.buscarPorId(99);
         if (fantasma == null) {
             log.warn("[!] El producto 99 no existe.");
         }

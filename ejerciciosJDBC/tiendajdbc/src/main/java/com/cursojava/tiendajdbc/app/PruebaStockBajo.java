@@ -2,7 +2,8 @@ package com.cursojava.tiendajdbc.app;
 
 import java.util.List;
 
-import com.cursojava.tiendajdbc.dao.ProductoDAO;
+import com.cursojava.tiendajdbc.repositorio.JdbcProductoRepository;
+import com.cursojava.tiendajdbc.repositorio.ProductoRepository;
 import com.cursojava.tiendajdbc.modelo.Producto;
 
 import lombok.extern.slf4j.Slf4j;
@@ -14,12 +15,12 @@ import utils.Teclado;
 public class PruebaStockBajo {
 
     public static void main() {
-        ProductoDAO dao = new ProductoDAO();
+        ProductoRepository repo = new JdbcProductoRepository();
 
-        log.info("Total de productos en la tienda: {}", dao.contarTotalProductos());
+        log.info("Total de productos en la tienda: {}", repo.contarTotalProductos());
 
         int umbral = Teclado.pedirEntero("Umbral de stock: ", 0);
-        List<Producto> bajos = dao.listarConStockBajo(umbral);
+        List<Producto> bajos = repo.listarConStockBajo(umbral);
         if (bajos.isEmpty()) {
             log.info("[OK] Ningún producto por debajo de {}.", umbral);
         } else {
@@ -29,9 +30,9 @@ public class PruebaStockBajo {
 
         int id = Teclado.pedirEntero("Id a reponer: ");
         int nuevoStock = Teclado.pedirEntero("Nuevo stock: ", 0);
-        if (dao.actualizarStock(id, nuevoStock)) {
+        if (repo.actualizarStock(id, nuevoStock)) {
             log.info("[OK] Stock del producto {} actualizado a {}: {}",
-                    id, nuevoStock, dao.buscarPorId(id));
+                    id, nuevoStock, repo.buscarPorId(id));
         } else {
             log.warn("[!] No se pudo actualizar el stock del producto {}.", id);
         }

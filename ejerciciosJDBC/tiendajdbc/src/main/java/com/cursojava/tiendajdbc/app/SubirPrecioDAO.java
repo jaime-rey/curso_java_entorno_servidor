@@ -1,6 +1,7 @@
 package com.cursojava.tiendajdbc.app;
 
-import com.cursojava.tiendajdbc.dao.ProductoDAO;
+import com.cursojava.tiendajdbc.repositorio.JdbcProductoRepository;
+import com.cursojava.tiendajdbc.repositorio.ProductoRepository;
 import com.cursojava.tiendajdbc.modelo.Producto;
 import com.cursojava.tiendajdbc.servicio.ProductoServicio;
 import java.math.BigDecimal;
@@ -17,7 +18,7 @@ public class SubirPrecioDAO {
     public static void main() {
         int id = Teclado.pedirEntero("Id del producto a subir: ");
 
-        ProductoServicio servicio = new ProductoServicio(new ProductoDAO());
+        ProductoServicio servicio = new ProductoServicio(new JdbcProductoRepository());
         Optional<Producto> resultado = servicio.subirPrecio(id, PORCENTAJE);
 
         if (resultado.isEmpty()) {

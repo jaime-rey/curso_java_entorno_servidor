@@ -1,6 +1,7 @@
 package com.cursojava.tiendajdbc.app;
 
-import com.cursojava.tiendajdbc.dao.ProductoDAO;
+import com.cursojava.tiendajdbc.repositorio.JdbcProductoRepository;
+import com.cursojava.tiendajdbc.repositorio.ProductoRepository;
 import com.cursojava.tiendajdbc.modelo.Producto;
 import java.math.BigDecimal;
 import lombok.extern.slf4j.Slf4j;
@@ -16,8 +17,8 @@ public class AltaProductoDAO {
         int stock = Teclado.pedirEntero("Stock: ");
 
         Producto nuevo = new Producto(nombre, precio, stock);
-        ProductoDAO dao = new ProductoDAO();
-        if (dao.insertar(nuevo)) {
+        ProductoRepository repo = new JdbcProductoRepository();
+        if (repo.insertar(nuevo)) {
             log.info("[OK] Guardado con el número {}: {}", nuevo.getIdProducto(), nuevo);
         } else {
             log.warn("[!] No se ha podido guardar.");

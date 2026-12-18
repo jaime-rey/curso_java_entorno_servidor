@@ -1,6 +1,7 @@
 package com.cursojava.tiendajdbc.app;
 
-import com.cursojava.tiendajdbc.dao.ProductoDAO;
+import com.cursojava.tiendajdbc.repositorio.JdbcProductoRepository;
+import com.cursojava.tiendajdbc.repositorio.ProductoRepository;
 import com.cursojava.tiendajdbc.modelo.Producto;
 import java.math.BigDecimal;
 import java.util.List;
@@ -18,17 +19,17 @@ public class AltaProductoDAOPasoMas {
         int stock = Teclado.pedirEntero("Stock: ", 0);
 
         Producto nuevo = new Producto(nombre, precio, stock);
-        ProductoDAO dao = new ProductoDAO();
-        if (!dao.insertar(nuevo)) {
+        ProductoRepository repo = new JdbcProductoRepository();
+        if (!repo.insertar(nuevo)) {
             log.warn("[!] No se ha podido guardar.");
             return;
         }
         log.info("[OK] Guardado con el número {}: {}", nuevo.getIdProducto(), nuevo);
 
-        Producto releido = dao.buscarPorId(nuevo.getIdProducto());
+        Producto releido = repo.buscarPorId(nuevo.getIdProducto());
         log.info("Leído de MySQL: {}", releido);
 
-        List<Producto> catalogo = dao.listarTodos();
+        List<Producto> catalogo = repo.listarTodos();
         log.info("Productos en la tienda: {}", catalogo.size());
     }
 }
