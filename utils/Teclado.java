@@ -30,6 +30,13 @@ public final class Teclado {
         }
     }
 
+    /** Pide un texto. Si el usuario pulsa Enter sin escribir, devuelve null. */
+    public static String pedirTextoOpcional(String mensaje) {
+        System.out.print(mensaje);
+        String texto = SC.nextLine().trim();
+        return texto.isEmpty() ? null : texto;
+    }
+
     /**
      * Pide una respuesta s/n (también si/no, true/false) y devuelve true para "sí".
      */
