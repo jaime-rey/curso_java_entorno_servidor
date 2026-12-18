@@ -79,7 +79,8 @@ public class ProductoDAO {
     }
 
     // ===== 3.b READ (varios por ids) con WHERE ... IN (?, ?, ...) =====
-    // Devuelve un Map id -> Producto. Los ids que no existan simplemente no estarán.
+    // Devuelve un Map id -> Producto. Los ids que no existan simplemente no
+    // estarán.
     public Map<Integer, Producto> buscarPorIds(Collection<Integer> ids) {
         if (ids == null || ids.isEmpty()) {
             return Collections.emptyMap();
@@ -133,6 +134,31 @@ public class ProductoDAO {
             log.error("Error al eliminar producto con id {}", id, e);
             return false;
         }
+    }
+
+    // Busca productos cuyo nombre contenga el texto (case-insensitive por la
+    // collation utf8mb4_unicode_ci). Los % y _ del texto se escapan para que no
+    // actúen como comodines: buscar "50%" significa "50%", no "cualquier cosa".
+    public List<Producto> buscarPorNombre(String nombre) {
+        List<Producto> encontrados = new ArrayList<>();
+        String sql = "SELECT id_producto, nombre, precio, stock FROM producto"
+                + " WHERE nombre LIKE ? ESCAPE '\\\\'";
+        String patron = "%" + nombre
+                .replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_") + "%";
+        try (Connection con = ConexionBD.obtenerConexion();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, patron);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    encontrados.add(mapearProducto(rs));
+                }
+            }
+        } catch (SQLException e) {
+            log.error("Error al buscar productos con nombre que contiene {}", nombre, e);
+        }
+        return encontrados;
     }
 
     // AYUDANTE: convierte la fila actual del ResultSet en un Producto.
