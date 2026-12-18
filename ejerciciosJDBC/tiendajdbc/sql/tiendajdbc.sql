@@ -21,3 +21,15 @@ INSERT INTO producto (nombre, precio, stock) VALUES
     ('Ratón Inalámbrico',       29.50, 30),
     ('Monitor IPS 27 pulgadas', 219.00, 8),
     ('Alfombrilla XL',          44.90,  0);
+
+CREATE TABLE cliente (
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+    nombre     VARCHAR(100) NOT NULL,
+    email      VARCHAR(150) NOT NULL UNIQUE,
+    telefono   VARCHAR(20)
+);
+
+INSERT INTO cliente (nombre, email, telefono) VALUES
+    ('Lucía Hernández', 'lucia@example.com',  '600111222'),
+    ('Mario Pérez',     'mario@example.com',  '600333444'),
+    ('Chloé Dubois',    'chloe@example.com',  NULL);

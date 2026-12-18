@@ -161,6 +161,54 @@ public class ProductoDAO {
         return encontrados;
     }
 
+    // ===== EJERCICIO: productos con stock por debajo de un umbral =====
+    public List<Producto> listarConStockBajo(int umbral) {
+        List<Producto> lista = new ArrayList<>();
+        String sql = "SELECT id_producto, nombre, precio, stock FROM producto"
+                + " WHERE stock < ? ORDER BY stock, id_producto";
+        try (Connection con = ConexionBD.obtenerConexion();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, umbral);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapearProducto(rs));
+                }
+            }
+        } catch (SQLException e) {
+            log.error("Error al listar productos con stock bajo {}", umbral, e);
+        }
+        return lista;
+    }
+
+    // ===== EJERCICIO: actualizar SOLO el stock (más barato que un UPDATE completo) =====
+    public boolean actualizarStock(int id, int nuevoStock) {
+        String sql = "UPDATE producto SET stock = ? WHERE id_producto = ?";
+        try (Connection con = ConexionBD.obtenerConexion();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, nuevoStock);
+            ps.setInt(2, id);
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            log.error("Error al actualizar stock del producto {}", id, e);
+            return false;
+        }
+    }
+
+    // ===== EJERCICIO: contar productos sin traérselos todos =====
+    public int contarTotalProductos() {
+        String sql = "SELECT COUNT(*) FROM producto";
+        try (Connection con = ConexionBD.obtenerConexion();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            log.error("Error al contar productos", e);
+        }
+        return 0;
+    }
+
     // AYUDANTE: convierte la fila actual del ResultSet en un Producto.
     private Producto mapearProducto(ResultSet rs) throws SQLException {
         return new Producto(
