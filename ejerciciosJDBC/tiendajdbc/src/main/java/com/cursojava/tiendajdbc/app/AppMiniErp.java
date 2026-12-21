@@ -9,7 +9,7 @@ import utils.Teclado;
 @Slf4j
 public class AppMiniErp {
 
-    public static void main(String[] args) {
+    public static void main() {
         log.info("===== MINI ERP (MySQL) =====");
         int opcion;
         do {
