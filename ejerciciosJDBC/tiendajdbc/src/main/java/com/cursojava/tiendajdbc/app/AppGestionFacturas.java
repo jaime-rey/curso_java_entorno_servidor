@@ -10,6 +10,7 @@ import com.cursojava.tiendajdbc.dto.NuevaFactura;
 import com.cursojava.tiendajdbc.dto.NuevaFactura.NuevaLinea;
 import com.cursojava.tiendajdbc.modelo.Cliente;
 import com.cursojava.tiendajdbc.modelo.DniNie;
+import com.cursojava.tiendajdbc.modelo.Empresa;
 import com.cursojava.tiendajdbc.modelo.Factura;
 import com.cursojava.tiendajdbc.modelo.LineaFactura;
 import com.cursojava.tiendajdbc.modelo.Producto;
@@ -115,17 +116,62 @@ public class AppGestionFacturas {
                 error -> log.warn("[X] {}", error.mensaje()));
     }
 
-    // Pide DNI (validando formato) y devuelve el cliente que lo lleva, o null
-    // si no existe. Separa "formato correcto pero no registrado" de "formato
-    // incorrecto": lo primero es un aviso al usuario, lo segundo vuelve a pedir.
+    // Submenú de búsqueda de cliente: por DNI, por nombre o por id. Centralizado
+    // para que cualquier opción que necesite un cliente (nueva factura, listar
+    // por cliente...) tenga las tres formas de encontrarlo sin duplicar código.
     private Cliente pedirCliente() {
+        System.out.println("¿Cómo buscar al cliente?");
+        System.out.println("  1. Por DNI");
+        System.out.println("  2. Por nombre");
+        System.out.println("  3. Por id");
+        int modo = Teclado.pedirEntero("Elige una opción: ", 1, 3);
+        return switch (modo) {
+            case 1 -> buscarClientePorDni();
+            case 2 -> buscarClientePorNombre();
+            default -> buscarClientePorId();
+        };
+    }
+
+    private Cliente buscarClientePorDni() {
         String dni = Teclado.pedirTextoValidado(
                 "DNI o NIE del cliente: ",
                 "DNI/NIE inválido. Formato: 8 dígitos + letra, o X/Y/Z + 7 dígitos + letra.",
                 DniNie::esValido);
         Cliente cliente = clienteRepo.buscarPorDni(DniNie.normalizar(dni));
         if (cliente == null) {
-            log.warn("[!] No hay ningún cliente registrado con DNI {}.", DniNie.normalizar(dni));
+            log.warn("[!] No hay ningún cliente con DNI {}.", DniNie.normalizar(dni));
+        }
+        return cliente;
+    }
+
+    // Lista las coincidencias y, si hay varias, pide al usuario que elija.
+    private Cliente buscarClientePorNombre() {
+        String texto = Teclado.pedirTexto("Nombre (o parte): ");
+        List<Cliente> encontrados = clienteRepo.buscarPorNombre(texto);
+        if (encontrados.isEmpty()) {
+            log.warn("[!] Ningún cliente contiene \"{}\".", texto);
+            return null;
+        }
+        if (encontrados.size() == 1) {
+            return encontrados.get(0);
+        }
+        log.info("=== {} coincidencias ===", encontrados.size());
+        encontrados.forEach(c -> log.info("  #{} {} ({})", c.getIdCliente(), c.getNombre(), c.getDni()));
+        int id = Teclado.pedirEntero("Id del cliente que buscas: ", 1);
+        return encontrados.stream()
+                .filter(c -> c.getIdCliente() == id)
+                .findFirst()
+                .orElseGet(() -> {
+                    log.warn("[!] Ese id no está en la lista anterior.");
+                    return null;
+                });
+    }
+
+    private Cliente buscarClientePorId() {
+        int id = Teclado.pedirEntero("Id del cliente: ", 1);
+        Cliente cliente = clienteRepo.buscarPorId(id);
+        if (cliente == null) {
+            log.warn("[!] No hay ningún cliente con id {}.", id);
         }
         return cliente;
     }
@@ -216,8 +262,12 @@ public class AppGestionFacturas {
         log.info("Facturas: {} | Total facturado: {} €", cuantas, total);
     }
 
-    // Formato "ticket": cabecera, líneas, desglose de IVA y total.
+    // Formato "ticket": emisor, cabecera, líneas, desglose de IVA y total.
     private void imprimirFactura(Factura f) {
+        System.out.println();
+        System.out.println(Empresa.NOMBRE + "  ·  CIF: " + Empresa.CIF);
+        System.out.println(Empresa.DIRECCION + ", " + Empresa.CP + " " + Empresa.CIUDAD);
+        System.out.println(Empresa.EMAIL);
         System.out.println();
         System.out.println("===== FACTURA #" + f.getIdFactura() + " =====");
         System.out.println("Fecha:   " + f.getFecha());

@@ -20,29 +20,31 @@ public sealed interface Result<T, E> {
     default boolean isErr() { return this instanceof Err<T, E>; }
 
     default T orElseThrow() {
-        if (this instanceof Ok<T, E> ok) return ok.value();
-        throw new NoSuchElementException("Result es Err: " + ((Err<T, E>) this).error());
+        return switch (this) {
+            case Ok<T, E>(T value) -> value;
+            case Err<T, E>(E error) -> throw new NoSuchElementException("Result es Err: " + error);
+        };
     }
 
     default <U> Result<U, E> map(Function<T, U> fn) {
         return switch (this) {
-            case Ok<T, E> ok -> Result.ok(fn.apply(ok.value()));
-            case Err<T, E> err -> Result.err(err.error());
+            case Ok<T, E>(T value) -> Result.ok(fn.apply(value));
+            case Err<T, E>(E error) -> Result.err(error);
         };
     }
 
     default void ifOk(Consumer<T> fn) {
-        if (this instanceof Ok<T, E> ok) fn.accept(ok.value());
+        if (this instanceof Ok<T, E>(T value)) fn.accept(value);
     }
 
     default void ifErr(Consumer<E> fn) {
-        if (this instanceof Err<T, E> err) fn.accept(err.error());
+        if (this instanceof Err<T, E>(E error)) fn.accept(error);
     }
 
     default void match(Consumer<T> onOk, Consumer<E> onErr) {
         switch (this) {
-            case Ok<T, E> ok -> onOk.accept(ok.value());
-            case Err<T, E> err -> onErr.accept(err.error());
+            case Ok<T, E>(T value) -> onOk.accept(value);
+            case Err<T, E>(E error) -> onErr.accept(error);
         }
     }
 }
