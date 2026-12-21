@@ -1,11 +1,8 @@
 package com.cursojava.tiendajdbc.app;
 
 import com.cursojava.tiendajdbc.repositorio.JdbcProductoRepository;
-import com.cursojava.tiendajdbc.repositorio.ProductoRepository;
-import com.cursojava.tiendajdbc.modelo.Producto;
 import com.cursojava.tiendajdbc.servicio.ProductoServicio;
 import java.math.BigDecimal;
-import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import utils.Teclado;
 
@@ -18,13 +15,8 @@ public class SubirPrecioDAOPasoMas {
         BigDecimal porcentaje = Teclado.pedirBigDecimalPositivo("Porcentaje de subida (ej. 10): ");
 
         ProductoServicio servicio = new ProductoServicio(new JdbcProductoRepository());
-        Optional<Producto> resultado = servicio.subirPrecio(id, porcentaje);
-
-        if (resultado.isEmpty()) {
-            log.warn("[!] No se ha podido subir el precio (no existe o fallo de BD).");
-            return;
-        }
-
-        log.info("[OK] Precio actualizado: {}", resultado.get());
+        servicio.subirPrecio(id, porcentaje).match(
+                p -> log.info("[OK] Precio actualizado: {}", p),
+                error -> log.warn("[X] {}", error.mensaje()));
     }
 }

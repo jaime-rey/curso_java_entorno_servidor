@@ -5,7 +5,8 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-// El cliente de la tienda. El teléfono puede faltar (NULL en la BD).
+// El cliente de la tienda. DNI/NIE obligatorio por normativa de facturación.
+// El teléfono puede faltar (NULL en la BD).
 @Getter
 @Setter
 @ToString
@@ -14,11 +15,12 @@ public class Cliente {
 
     private int idCliente;
     private String nombre;
+    private String dni;
     private String email;
     private String telefono;
 
     // Cliente nuevo: todavía no tiene id (lo pondrá MySQL al insertar).
-    public Cliente(String nombre, String email, String telefono) {
-        this(0, nombre, email, telefono);
+    public Cliente(String nombre, String dni, String email, String telefono) {
+        this(0, nombre, dni, email, telefono);
     }
 }

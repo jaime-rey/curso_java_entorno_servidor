@@ -1,13 +1,16 @@
 package com.cursojava.tiendajdbc.app;
 
 import java.util.List;
-import java.util.Optional;
 
 import com.cursojava.tiendajdbc.dto.DatosCliente;
 import com.cursojava.tiendajdbc.modelo.Cliente;
+import com.cursojava.tiendajdbc.modelo.DniNie;
+import com.cursojava.tiendajdbc.modelo.Email;
 import com.cursojava.tiendajdbc.repositorio.ClienteRepository;
 import com.cursojava.tiendajdbc.repositorio.JdbcClienteRepository;
 import com.cursojava.tiendajdbc.servicio.ClienteServicio;
+import com.cursojava.tiendajdbc.servicio.ErrorCliente;
+import com.cursojava.tiendajdbc.util.Result;
 
 import lombok.extern.slf4j.Slf4j;
 import utils.Teclado;
@@ -36,14 +39,16 @@ public class AppGestionClientes {
         int opcion;
         do {
             mostrarMenu();
-            opcion = Teclado.pedirEntero("Elige una opción: ", 0, 5);
+            opcion = Teclado.pedirEntero("Elige una opción: ", 0, 7);
 
             switch (opcion) {
                 case 1 -> opcionListar();
-                case 2 -> opcionBuscarPorId();
-                case 3 -> opcionAlta();
-                case 4 -> opcionModificar();
-                case 5 -> opcionEliminar();
+                case 2 -> opcionBuscarPorDni();
+                case 3 -> opcionBuscarPorNombre();
+                case 4 -> opcionBuscarPorId();
+                case 5 -> opcionAlta();
+                case 6 -> opcionModificar();
+                case 7 -> opcionEliminar();
                 case 0 -> log.info("[OK] ¡Hasta pronto!");
             }
         } while (opcion != 0);
@@ -53,10 +58,12 @@ public class AppGestionClientes {
         System.out.println();
         System.out.println("----- MENÚ -----");
         System.out.println("1. Listar todos los clientes");
-        System.out.println("2. Buscar un cliente por su id");
-        System.out.println("3. Dar de alta un cliente");
-        System.out.println("4. Modificar un cliente");
-        System.out.println("5. Eliminar un cliente");
+        System.out.println("2. Buscar un cliente por su DNI");
+        System.out.println("3. Buscar clientes por nombre");
+        System.out.println("4. Buscar un cliente por su id");
+        System.out.println("5. Dar de alta un cliente");
+        System.out.println("6. Modificar un cliente");
+        System.out.println("7. Eliminar un cliente");
         System.out.println("0. Salir");
     }
 
@@ -80,13 +87,31 @@ public class AppGestionClientes {
         }
     }
 
+    private void opcionBuscarPorDni() {
+        String dni = Teclado.pedirTexto("DNI o NIE: ");
+        servicio.buscarPorDni(dni).ifPresentOrElse(
+                c -> log.info("[OK] {}", c),
+                () -> log.warn("[!] No existe ningún cliente con DNI {}.", dni));
+    }
+
+    private void opcionBuscarPorNombre() {
+        String texto = Teclado.pedirTexto("Texto a buscar: ");
+        List<Cliente> encontrados = servicio.buscarPorNombre(texto);
+        if (encontrados.isEmpty()) {
+            log.warn("[!] Ningún cliente contiene \"{}\".", texto);
+            return;
+        }
+        log.info("=== Encontrados {} ===", encontrados.size());
+        encontrados.forEach(c -> log.info("{}", c));
+    }
+
     private void opcionAlta() {
         log.info("--- ALTA DE CLIENTE ---");
         DatosCliente datos = pedirDatos();
-        Optional<Cliente> guardado = servicio.alta(datos);
-        guardado.ifPresentOrElse(
+        Result<Cliente, ErrorCliente> resultado = servicio.alta(datos);
+        resultado.match(
                 c -> log.info("[OK] Guardado con id {}: {}", c.getIdCliente(), c),
-                () -> log.warn("[X] No se ha podido guardar (¿email duplicado?)."));
+                error -> log.warn("[X] {}", error.mensaje()));
     }
 
     private void opcionModificar() {
@@ -99,10 +124,9 @@ public class AppGestionClientes {
         }
         log.info("Ahora: {}", actual);
         DatosCliente datos = pedirDatos();
-        Optional<Cliente> guardado = servicio.modificar(id, datos);
-        guardado.ifPresentOrElse(
+        servicio.modificar(id, datos).match(
                 c -> log.info("[OK] Actualizado: {}", c),
-                () -> log.warn("[X] No se ha podido actualizar."));
+                error -> log.warn("[X] {}", error.mensaje()));
     }
 
     private void opcionEliminar() {
@@ -127,8 +151,15 @@ public class AppGestionClientes {
 
     private DatosCliente pedirDatos() {
         String nombre = Teclado.pedirTexto("Nombre: ");
-        String email = Teclado.pedirTexto("Email: ");
+        String dni = Teclado.pedirTextoValidado(
+                "DNI o NIE: ",
+                "DNI/NIE inválido. Formato: 8 dígitos + letra, o X/Y/Z + 7 dígitos + letra. La letra tiene que ser la correcta.",
+                DniNie::esValido);
+        String email = Teclado.pedirTextoValidado(
+                "Email: ",
+                "Email inválido. Formato esperado: algo@algo.algo",
+                Email::esValido);
         String telefono = Teclado.pedirTextoOpcional("Teléfono (Enter si no tiene): ");
-        return new DatosCliente(nombre, email, telefono);
+        return new DatosCliente(nombre, dni, email, telefono);
     }
 }

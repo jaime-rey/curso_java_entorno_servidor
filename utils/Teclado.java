@@ -2,6 +2,7 @@ package utils;
 
 import java.math.BigDecimal;
 import java.util.Scanner;
+import java.util.function.Predicate;
 
 /**
  * Utilidades para pedir datos por teclado con validación.
@@ -27,6 +28,20 @@ public final class Teclado {
                 return texto;
             }
             System.out.println("No puede estar vacío, inténtalo de nuevo");
+        }
+    }
+
+    /**
+     * Pide un texto y lo acepta solo si pasa la validación. Si no, imprime el
+     * mensaje de error y vuelve a pedir. Útil para email, DNI u otros formatos.
+     */
+    public static String pedirTextoValidado(String mensaje, String mensajeError, Predicate<String> valido) {
+        while (true) {
+            String texto = pedirTexto(mensaje);
+            if (valido.test(texto)) {
+                return texto;
+            }
+            System.out.println(mensajeError);
         }
     }
 

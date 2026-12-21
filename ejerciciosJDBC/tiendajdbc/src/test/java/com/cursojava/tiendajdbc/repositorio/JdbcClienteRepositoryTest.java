@@ -15,9 +15,11 @@ import org.junit.jupiter.api.Test;
 
 import com.cursojava.tiendajdbc.modelo.Cliente;
 
-// Test de integración del ClienteDAO (ejercicio 5 del manual). Usa un email
-// con UUID para no chocar con la restricción UNIQUE ni con datos existentes.
+// Test de integración del ClienteDAO. Usa email y DNI únicos para no chocar
+// con los UNIQUE de la tabla ni con datos existentes.
 class JdbcClienteRepositoryTest {
+
+    private static final String LETRAS = "TRWAGMYFPDXBNJZSQVHLCKE";
 
     private JdbcClienteRepository repo;
     private Integer idCreado;
@@ -38,10 +40,19 @@ class JdbcClienteRepositoryTest {
         return "test-" + UUID.randomUUID() + "@example.com";
     }
 
+    // 8 dígitos del nanoTime + letra calculada. Suficientemente único para
+    // tests paralelos aislados en una BD de desarrollo.
+    private String dniUnico() {
+        int n = (int) (System.nanoTime() % 100000000L);
+        String numeros = String.format("%08d", n);
+        char letra = LETRAS.charAt(Integer.parseInt(numeros) % 23);
+        return numeros + letra;
+    }
+
     @Test
     @DisplayName("ciclo CRUD completo: insertar -> buscarPorId -> actualizar -> eliminar")
     void cicloCompleto() {
-        Cliente nuevo = new Cliente(0, "Alberto Test", emailUnico(), "600111222");
+        Cliente nuevo = new Cliente(0, "Alberto Test", dniUnico(), emailUnico(), "600111222");
         assertTrue(repo.insertar(nuevo));
         idCreado = nuevo.getIdCliente();
         assertTrue(nuevo.getIdCliente() > 0);
@@ -49,6 +60,7 @@ class JdbcClienteRepositoryTest {
         Cliente leido = repo.buscarPorId(nuevo.getIdCliente());
         assertNotNull(leido);
         assertEquals(nuevo.getNombre(), leido.getNombre());
+        assertEquals(nuevo.getDni(), leido.getDni());
         assertEquals(nuevo.getEmail(), leido.getEmail());
         assertEquals("600111222", leido.getTelefono());
 
@@ -77,11 +89,11 @@ class JdbcClienteRepositoryTest {
     @Test
     void emailDuplicadoFalla() {
         String email = emailUnico();
-        Cliente primero = new Cliente(0, "Primero", email, null);
+        Cliente primero = new Cliente(0, "Primero", dniUnico(), email, null);
         assertTrue(repo.insertar(primero));
         idCreado = primero.getIdCliente();
 
-        Cliente duplicado = new Cliente(0, "Duplicado", email, null);
+        Cliente duplicado = new Cliente(0, "Duplicado", dniUnico(), email, null);
         assertFalse(repo.insertar(duplicado),
                 "El UNIQUE de la columna email debería rechazar el segundo insert");
     }

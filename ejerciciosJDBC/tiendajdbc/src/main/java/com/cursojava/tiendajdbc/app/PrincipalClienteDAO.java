@@ -17,7 +17,7 @@ public class PrincipalClienteDAO {
         ClienteRepository repo = new JdbcClienteRepository();
 
         log.info("=== 1) INSERTAR ===");
-        Cliente nuevo = new Cliente("Alberto Ñandú", "alberto@example.com", "600555666");
+        Cliente nuevo = new Cliente("Alberto Ñandú", "12345678Z", "alberto@example.com", "600555666");
         repo.insertar(nuevo);
         log.info("Guardado con id {}: {}", nuevo.getIdCliente(), nuevo);
 

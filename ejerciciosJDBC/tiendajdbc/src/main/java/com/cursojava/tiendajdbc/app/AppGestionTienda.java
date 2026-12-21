@@ -2,12 +2,13 @@ package com.cursojava.tiendajdbc.app;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Optional;
 
 import com.cursojava.tiendajdbc.dto.DatosProducto;
+import com.cursojava.tiendajdbc.modelo.Iva;
 import com.cursojava.tiendajdbc.modelo.Producto;
 import com.cursojava.tiendajdbc.repositorio.JdbcProductoRepository;
 import com.cursojava.tiendajdbc.repositorio.ProductoRepository;
+import com.cursojava.tiendajdbc.servicio.ErrorProducto;
 import com.cursojava.tiendajdbc.servicio.ProductoServicio;
 
 import lombok.extern.slf4j.Slf4j;
@@ -101,10 +102,9 @@ public class AppGestionTienda {
     private void opcionAlta() {
         log.info("--- ALTA DE PRODUCTO ---");
         DatosProducto datos = pedirDatos();
-        Optional<Producto> guardado = servicio.alta(datos);
-        guardado.ifPresentOrElse(
+        servicio.alta(datos).match(
                 p -> log.info("[OK] Guardado con id {}: {}", p.getIdProducto(), p),
-                () -> log.warn("[X] No se ha podido guardar."));
+                error -> log.warn("[X] {}", error.mensaje()));
     }
 
     private void opcionModificar() {
@@ -117,10 +117,9 @@ public class AppGestionTienda {
         }
         log.info("Ahora: {}", actual);
         DatosProducto datos = pedirDatos();
-        Optional<Producto> guardado = servicio.modificar(id, datos);
-        guardado.ifPresentOrElse(
+        servicio.modificar(id, datos).match(
                 p -> log.info("[OK] Actualizado: {}", p),
-                () -> log.warn("[X] No se ha podido actualizar."));
+                error -> log.warn("[X] {}", error.mensaje()));
     }
 
     private void opcionEliminar() {
@@ -166,16 +165,33 @@ public class AppGestionTienda {
         }
         log.info("Ahora: {}", actual);
         int unidades = Teclado.pedirEntero("Unidades que llegan: ", 1);
-        Optional<Producto> repuesto = servicio.reponerStock(id, unidades);
-        repuesto.ifPresentOrElse(
+        servicio.reponerStock(id, unidades).match(
                 p -> log.info("[OK] Nuevo stock: {}", p),
-                () -> log.warn("[X] No se ha podido reponer."));
+                error -> log.warn("[X] {}", error.mensaje()));
     }
 
     private DatosProducto pedirDatos() {
         String nombre = Teclado.pedirTexto("Nombre: ");
         BigDecimal precio = Teclado.pedirBigDecimalPositivo("Precio: ");
         int stock = Teclado.pedirEntero("Stock: ", 0);
-        return new DatosProducto(nombre, precio, stock);
+        BigDecimal tipoIva = pedirTipoIva();
+        return new DatosProducto(nombre, precio, stock, tipoIva);
+    }
+
+    // Menú corto para elegir el tipo. Sale a prueba de faltas y de valores
+    // fuera de los reconocidos por ley.
+    private BigDecimal pedirTipoIva() {
+        System.out.println("Tipo de IVA:");
+        System.out.println("  1. General (21%)");
+        System.out.println("  2. Reducido (10%)");
+        System.out.println("  3. Superreducido (4%)");
+        System.out.println("  4. Exento (0%)");
+        int opcion = Teclado.pedirEntero("Elige una opción: ", 1, 4);
+        return switch (opcion) {
+            case 2 -> Iva.REDUCIDO;
+            case 3 -> Iva.SUPERREDUCIDO;
+            case 4 -> Iva.EXENTO;
+            default -> Iva.GENERAL;
+        };
     }
 }

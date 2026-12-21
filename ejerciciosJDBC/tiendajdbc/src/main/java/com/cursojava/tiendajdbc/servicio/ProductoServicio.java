@@ -3,17 +3,19 @@ package com.cursojava.tiendajdbc.servicio;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
-import java.util.Optional;
 
 import com.cursojava.tiendajdbc.dto.DatosProducto;
+import com.cursojava.tiendajdbc.modelo.Iva;
 import com.cursojava.tiendajdbc.modelo.Producto;
 import com.cursojava.tiendajdbc.repositorio.ProductoRepository;
+import com.cursojava.tiendajdbc.util.Result;
 
 import lombok.extern.slf4j.Slf4j;
 
-// Reglas de negocio sobre productos. La UI (Teclado) ya valida en origen,
-// pero el servicio vuelve a validar (defensa en profundidad): si mañana
-// los datos llegan de otro sitio (HTTP, fichero...) seguirán siendo válidos.
+// Reglas de negocio sobre productos. Las operaciones que pueden fallar
+// devuelven Result con el motivo exacto. La UI valida en origen, pero el
+// servicio vuelve a validar: si mañana los datos llegan de otro sitio
+// (HTTP, fichero...) seguirán siendo correctos.
 @Slf4j
 public class ProductoServicio {
 
@@ -25,26 +27,31 @@ public class ProductoServicio {
         this.repo = repo;
     }
 
-    public Optional<Producto> alta(DatosProducto datos) {
-        if (!datosValidos(datos)) {
-            return Optional.empty();
-        }
-        Producto nuevo = new Producto(0, datos.nombre().trim(), datos.precio(), datos.stock());
-        return repo.insertar(nuevo) ? Optional.of(nuevo) : Optional.empty();
+    public Result<Producto, ErrorProducto> alta(DatosProducto datos) {
+        ErrorProducto invalido = validar(datos);
+        if (invalido != null) return Result.err(invalido);
+
+        Producto nuevo = new Producto(0, datos.nombre().trim(),
+                datos.precio(), datos.stock(), datos.tipoIva());
+        return repo.insertar(nuevo)
+                ? Result.ok(nuevo)
+                : Result.err(ErrorProducto.NO_SE_PUDO_GUARDAR);
     }
 
-    public Optional<Producto> modificar(int id, DatosProducto datos) {
-        if (!datosValidos(datos)) {
-            return Optional.empty();
-        }
+    public Result<Producto, ErrorProducto> modificar(int id, DatosProducto datos) {
+        ErrorProducto invalido = validar(datos);
+        if (invalido != null) return Result.err(invalido);
+
         Producto p = repo.buscarPorId(id);
-        if (p == null) {
-            return Optional.empty();
-        }
+        if (p == null) return Result.err(ErrorProducto.NO_ENCONTRADO);
+
         p.setNombre(datos.nombre().trim());
         p.setPrecio(datos.precio());
         p.setStock(datos.stock());
-        return repo.actualizar(p) ? Optional.of(p) : Optional.empty();
+        p.setTipoIva(datos.tipoIva());
+        return repo.actualizar(p)
+                ? Result.ok(p)
+                : Result.err(ErrorProducto.NO_SE_PUDO_GUARDAR);
     }
 
     public boolean eliminar(int id) {
@@ -54,35 +61,35 @@ public class ProductoServicio {
     // Suma las unidades que llegan al stock actual. Negativas no: para
     // descontar hay un flujo distinto (venta), que no es responsabilidad
     // de este método.
-    public Optional<Producto> reponerStock(int id, int unidades) {
-        if (unidades <= 0) {
-            log.warn("[!] Unidades a reponer debe ser > 0: {}", unidades);
-            return Optional.empty();
-        }
+    public Result<Producto, ErrorProducto> reponerStock(int id, int unidades) {
+        if (unidades <= 0) return Result.err(ErrorProducto.UNIDADES_INVALIDAS);
         Producto p = repo.buscarPorId(id);
-        if (p == null) {
-            return Optional.empty();
-        }
+        if (p == null) return Result.err(ErrorProducto.NO_ENCONTRADO);
+
         int nuevoStock = p.getStock() + unidades;
         if (!repo.actualizarStock(id, nuevoStock)) {
-            return Optional.empty();
+            return Result.err(ErrorProducto.NO_SE_PUDO_GUARDAR);
         }
         p.setStock(nuevoStock);
-        return Optional.of(p);
+        return Result.ok(p);
     }
 
-    public Optional<Producto> subirPrecio(int id, BigDecimal porcentaje) {
-        Producto p = repo.buscarPorId(id);
-        if (p == null) {
-            return Optional.empty();
+    public Result<Producto, ErrorProducto> subirPrecio(int id, BigDecimal porcentaje) {
+        if (porcentaje == null || porcentaje.signum() <= 0) {
+            return Result.err(ErrorProducto.PORCENTAJE_INVALIDO);
         }
+        Producto p = repo.buscarPorId(id);
+        if (p == null) return Result.err(ErrorProducto.NO_ENCONTRADO);
+
         BigDecimal multiplicador = BigDecimal.ONE
                 .add(porcentaje.divide(CIEN, 10, RoundingMode.HALF_UP));
         BigDecimal nuevo = p.getPrecio()
                 .multiply(multiplicador)
                 .setScale(2, RoundingMode.HALF_UP);
         p.setPrecio(nuevo);
-        return repo.actualizar(p) ? Optional.of(p) : Optional.empty();
+        return repo.actualizar(p)
+                ? Result.ok(p)
+                : Result.err(ErrorProducto.NO_SE_PUDO_GUARDAR);
     }
 
     // Una búsqueda vacía o en blanco devolvería "todo" si llegara al repo:
@@ -94,23 +101,12 @@ public class ProductoServicio {
         return repo.buscarPorNombre(texto.trim());
     }
 
-    private boolean datosValidos(DatosProducto datos) {
-        if (datos == null) {
-            log.warn("[!] Datos nulos");
-            return false;
-        }
-        if (datos.nombre() == null || datos.nombre().isBlank()) {
-            log.warn("[!] Nombre vacío");
-            return false;
-        }
-        if (datos.precio() == null || datos.precio().signum() <= 0) {
-            log.warn("[!] Precio debe ser mayor que 0: {}", datos.precio());
-            return false;
-        }
-        if (datos.stock() < 0) {
-            log.warn("[!] Stock no puede ser negativo: {}", datos.stock());
-            return false;
-        }
-        return true;
+    private ErrorProducto validar(DatosProducto datos) {
+        if (datos == null) return ErrorProducto.DATOS_NULOS;
+        if (datos.nombre() == null || datos.nombre().isBlank()) return ErrorProducto.NOMBRE_VACIO;
+        if (datos.precio() == null || datos.precio().signum() <= 0) return ErrorProducto.PRECIO_INVALIDO;
+        if (datos.stock() < 0) return ErrorProducto.STOCK_NEGATIVO;
+        if (!Iva.esValido(datos.tipoIva())) return ErrorProducto.TIPO_IVA_INVALIDO;
+        return null;
     }
 }

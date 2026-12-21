@@ -14,6 +14,12 @@ public interface ClienteRepository {
 
     Cliente buscarPorId(int id);
 
+    // Único por el UNIQUE de la columna dni: null si no hay cliente con ese DNI.
+    Cliente buscarPorDni(String dni);
+
+    // Fragmento de nombre, case-insensitive. Lista vacía si no hay coincidencias.
+    List<Cliente> buscarPorNombre(String texto);
+
     boolean actualizar(Cliente c);
 
     boolean eliminar(int id);

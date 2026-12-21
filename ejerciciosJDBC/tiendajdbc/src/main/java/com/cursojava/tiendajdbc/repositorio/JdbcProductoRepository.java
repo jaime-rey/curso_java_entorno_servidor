@@ -26,12 +26,13 @@ public class JdbcProductoRepository implements ProductoRepository {
 
     @Override
     public boolean insertar(Producto p) {
-        String sql = "INSERT INTO producto (nombre, precio, stock) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO producto (nombre, precio, stock, tipo_iva) VALUES (?, ?, ?, ?)";
         try (Connection con = ConexionBD.obtenerConexion();
                 PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, p.getNombre());
             ps.setBigDecimal(2, p.getPrecio());
             ps.setInt(3, p.getStock());
+            ps.setBigDecimal(4, p.getTipoIva());
             int filas = ps.executeUpdate();
             try (ResultSet rsClaves = ps.getGeneratedKeys()) {
                 if (rsClaves.next()) {
@@ -48,7 +49,7 @@ public class JdbcProductoRepository implements ProductoRepository {
     @Override
     public List<Producto> listarTodos() {
         List<Producto> lista = new ArrayList<>();
-        String sql = "SELECT id_producto, nombre, precio, stock FROM producto ORDER BY id_producto";
+        String sql = "SELECT id_producto, nombre, precio, stock, tipo_iva FROM producto ORDER BY id_producto";
         try (Connection con = ConexionBD.obtenerConexion();
                 PreparedStatement ps = con.prepareStatement(sql);
                 ResultSet rs = ps.executeQuery()) {
@@ -64,7 +65,7 @@ public class JdbcProductoRepository implements ProductoRepository {
     @Override
     public Producto buscarPorId(int id) {
         Producto encontrado = null;
-        String sql = "SELECT id_producto, nombre, precio, stock FROM producto WHERE id_producto = ?";
+        String sql = "SELECT id_producto, nombre, precio, stock, tipo_iva FROM producto WHERE id_producto = ?";
         try (Connection con = ConexionBD.obtenerConexion();
                 PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
@@ -85,7 +86,7 @@ public class JdbcProductoRepository implements ProductoRepository {
             return Collections.emptyMap();
         }
         String placeholders = ids.stream().map(x -> "?").collect(Collectors.joining(", "));
-        String sql = "SELECT id_producto, nombre, precio, stock FROM producto"
+        String sql = "SELECT id_producto, nombre, precio, stock, tipo_iva FROM producto"
                 + " WHERE id_producto IN (" + placeholders + ")";
         Map<Integer, Producto> encontrados = new HashMap<>();
         try (Connection con = ConexionBD.obtenerConexion();
@@ -108,13 +109,14 @@ public class JdbcProductoRepository implements ProductoRepository {
 
     @Override
     public boolean actualizar(Producto p) {
-        String sql = "UPDATE producto SET nombre = ?, precio = ?, stock = ? WHERE id_producto = ?";
+        String sql = "UPDATE producto SET nombre = ?, precio = ?, stock = ?, tipo_iva = ? WHERE id_producto = ?";
         try (Connection con = ConexionBD.obtenerConexion();
                 PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, p.getNombre());
             ps.setBigDecimal(2, p.getPrecio());
             ps.setInt(3, p.getStock());
-            ps.setInt(4, p.getIdProducto());
+            ps.setBigDecimal(4, p.getTipoIva());
+            ps.setInt(5, p.getIdProducto());
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             log.error("Error al actualizar producto con id {}", p.getIdProducto(), e);
@@ -142,7 +144,7 @@ public class JdbcProductoRepository implements ProductoRepository {
     @Override
     public List<Producto> buscarPorNombre(String nombre) {
         List<Producto> encontrados = new ArrayList<>();
-        String sql = "SELECT id_producto, nombre, precio, stock FROM producto"
+        String sql = "SELECT id_producto, nombre, precio, stock, tipo_iva FROM producto"
                 + " WHERE nombre LIKE ? ESCAPE '\\\\'";
         String patron = "%" + nombre
                 .replace("\\", "\\\\")
@@ -165,7 +167,7 @@ public class JdbcProductoRepository implements ProductoRepository {
     @Override
     public List<Producto> listarConStockBajo(int umbral) {
         List<Producto> lista = new ArrayList<>();
-        String sql = "SELECT id_producto, nombre, precio, stock FROM producto"
+        String sql = "SELECT id_producto, nombre, precio, stock, tipo_iva FROM producto"
                 + " WHERE stock < ? ORDER BY stock, id_producto";
         try (Connection con = ConexionBD.obtenerConexion();
                 PreparedStatement ps = con.prepareStatement(sql)) {
@@ -215,6 +217,7 @@ public class JdbcProductoRepository implements ProductoRepository {
                 rs.getInt("id_producto"),
                 rs.getString("nombre"),
                 rs.getBigDecimal("precio"),
-                rs.getInt("stock"));
+                rs.getInt("stock"),
+                rs.getBigDecimal("tipo_iva"));
     }
 }
