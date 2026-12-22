@@ -1,0 +1,14 @@
+{
+    // Terminal en UTF-8: sin esto, el símbolo € sale como ?
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "path": "powershell.exe",
+            "args": [
+                "-NoExit",
+                "-Command",
+                "chcp 65001 > $null; [Console]::OutputEncoding = [Text.Encoding]::UTF8"
+            ]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "PowerShell"
+}
